@@ -177,7 +177,7 @@ You should see the output to make sure that it tries to start datanode on slave 
 **$ /home/ubuntu/hadoop/sbin/start-dfs.sh**  
 ![](https://i.imgur.com/lzrB415.jpg)  
 
-11. The output of this command should list NameNode, SecondaryNameNode, DataNode on master node, and DataNode on all slave nodes. If you don’t see the expected output, review the log files listed in Troubleshooting section.  
+11. The output of this command should list **NameNode**, **SecondaryNameNode**, **DataNode** on master node, and **DataNode** on all slave nodes. If you don’t see the expected output, review the log files listed in Troubleshooting section.  
 **$ su - ubuntu**  
 **$ jps**  
 ![](https://i.imgur.com/Zr63RPC.jpg)  
