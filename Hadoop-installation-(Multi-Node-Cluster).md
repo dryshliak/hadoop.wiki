@@ -177,8 +177,8 @@ Create **NameNode** folder on master and on each node DataNode directories
 Before starting the cluster, we need to format the Namenode. Use the following command only on master node:  
 **$ hdfs namenode -format**  
 
-10. Start the HDFS (Distributed Format System)  
-Run the following on master node command to start the HDFS.
+## Start the HDFS (Distributed Format System) ##
+1. Run the following on master node command to start the HDFS.
 You should see the output to make sure that it tries to start datanode on slave nodes one by one  
 **$ /home/ubuntu/hadoop/sbin/start-dfs.sh**  
 ![](https://i.imgur.com/lzrB415.jpg)  
