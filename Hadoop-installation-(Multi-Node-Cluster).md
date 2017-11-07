@@ -206,4 +206,7 @@ If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view 
 ![](https://i.imgur.com/U31Nsd8.jpg)  
 
 **web UI of the NameNode daemon –** http://node1:50070  
-![](https://i.imgur.com/Ee4a35v.jpg)
+![](https://i.imgur.com/Ee4a35v.jpg)  
+
+##Troubleshooting the environment:##
+By default, all logs for Hadoop gets stored in $HADOOP_HOME/logs. For any issue regarding installation, these logs will help to troubleshoot the cluster.
