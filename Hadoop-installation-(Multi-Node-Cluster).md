@@ -192,7 +192,7 @@ You should see the output to make sure that it tries to start datanode on slave 
 **$ /home/ubuntu/hadoop/sbin/stop-dfs.sh**  
 
 ## Start the Yarn MapReduce and Job tracker ##  
-1.Run the following command to start the Yarn mapreduce framework.
+1. Run the following command to start the Yarn mapreduce framework.
 **$ /home/ubuntu/hadoop/sbin/start-yarn.sh**  
 To validate the success, run jps command again on master nodes, and slave node.The output of this command should list **NodeManager**, **ResourceManager** on master node, and **NodeManager**, on all slave nodes.  If you don’t see the expected output, review the log files listed in Troubleshooting section.  
 ![](https://i.imgur.com/DZOVAnH.jpg)  
@@ -200,7 +200,7 @@ To validate the success, run jps command again on master nodes, and slave node.T
 2. If you need stop YARN services:
 **$ /home/ubuntu/hadoop/sbin/stop-yarn.sh**  
 
-3.Run simple jobs “pi and wordcount”  
+3. Run simple jobs “pi and wordcount”  
 **$ hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar pi 1 1**  
 
 **$ hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar wordcount /input /output**  
