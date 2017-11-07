@@ -168,7 +168,7 @@ Create NameNode folder on master and on each node DataNode directories
 **node3**  
 
 9. Format the Namenode
-Before starting the cluster, we need to format the Namenode. Use the following command only on master node:
+Before starting the cluster, we need to format the Namenode. Use the following command only on master node:  
 **$ hdfs namenode -format**  
 
 10. Start the HDFS (Distributed Format System)  
