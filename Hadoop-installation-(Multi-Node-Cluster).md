@@ -1,4 +1,5 @@
 ## Prerequisites ###
+* Three node (min 1 Gb per node)
 * Ubuntu 14.04
 * Hadoop-2.6.5
 * Java 8
