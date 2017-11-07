@@ -185,7 +185,7 @@ You should see the output to make sure that it tries to start datanode on slave 
 ## Start the Yarn MapReduce and Job tracker ##  
 1.Run the following command to start the Yarn mapreduce framework.
 **$ /home/ubuntu/hadoop/sbin/start-yarn.sh**  
-To validate the success, run jps command again on master nodes, and slave node.The output of this command should list NodeManager, ResourceManager on master node, and NodeManager, on all slave nodes.  If you don’t see the expected output, review the log files listed in Troubleshooting section. 
+To validate the success, run jps command again on master nodes, and slave node.The output of this command should list **NodeManager**, **ResourceManager** on master node, and **NodeManager**, on all slave nodes.  If you don’t see the expected output, review the log files listed in Troubleshooting section. 
  
 2.Run simple job “find pi”  
 **$ /hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar pi 1 1**  
