@@ -99,6 +99,7 @@ Add/update core-site.xml on Master and Slave nodes with following options.  Mast
 ```  
 
 6. Add/update hdfs-site.xml on Master and Slave Nodes. We will be adding following three entries to the file.  
+
 **dfs.replication** – Here I am using a replication factor of 2. That means for every file stored in HDFS, there will be one redundant replication of that file on some other node in the cluster.  
 **dfs.namenode.name.dir** – This directory is used by Namenode to store its metadata file.  Here i manually created this directory /hadoop-data/hadoopuser/hdfs/namenode on master and slave node, and use the directory location for this configuration.  
 **dfs.datanode.data.dir** – This directory is used by Datanode to store hdfs data blocks.  Here i manually created this directory /hadoop-data/hadoopuser/hdfs/datanode on master and slave node, and use the directory location for this configuration.  
