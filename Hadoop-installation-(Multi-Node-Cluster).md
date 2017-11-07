@@ -48,3 +48,147 @@ $ cat /home/ubuntu/.ssh/id_rsa.pub >> /home/ubuntu/.ssh/authorized_keys
 **$ ssh node2**  
 **$ ssh node3**  
 
+## Installing Hadoop ##  
+1. Next step we'll visit the Apache Hadoop Releases page to find the most recent stable release. Follow the binary for the current release:
+![](https://i.imgur.com/aPcHJel.jpg)  
+
+2. Download vesion 2.6.5 and Install Hadoop binaries on Master and Slave nodes  
+**$ cd /home/ubuntu**  
+**$ wget http://apache.ip-connect.vn.ua/hadoop/common/hadoop-2.6.5/hadoop-2.6.5.tar.gz**  
+**$ tar xvf hadoop-2.6.5.tar.gz**  
+**$ mv hadoop-2.6.5 hadoop**  
+
+3. Setup Hadoop Environment on Master and Slave Nodes  
+**sudo echo 'HADOOP_HOME="/home/ubuntu/hadoop"' >> /etc/environment**  
+**sudo echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/bash.bashrc** 
+
+4. Update Configuration Files  
+Add/update core-site.xml on Master and Slave nodes with following options.  Master and slave nodes should all be using the same value for this property fs.defaultFS,  and should be pointing to master node only.  
+**$ vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml**  
+```xml
+<configuration>
+<property>
+  <name>hadoop.tmp.dir</name>
+   <value>/home/hadoopuser/tmp</value>
+  <description>Temporary Directory</description>
+</property>
+
+<property>
+  <name>fs.defaultFS</name>
+   <value>hdfs://node1:54310</value>
+  <description>Use HDFS as file storage engine</description>
+</property>
+</configuration>
+```  
+
+5. Add/update mapred-site.xml on Master node only with following options.  
+**$ vi /home/dryshliak/hadoop/etc/hadoop/mapred-site.xml**  
+```xml
+<configuration>
+ <property>
+  <name>mapreduce.jobtracker.address</name>
+   <value>node1:54311</value>
+   <description>The host and port that the MapReduce job tracker runs</description>
+ </property>
+ <property>
+  <name>mapreduce.framework.name</name>
+   <value>yarn</value>
+ <description>The framework for running mapreduce jobs</description>
+</property>
+</configuration>
+```  
+
+6. Add/update hdfs-site.xml on Master and Slave Nodes. We will be adding following three entries to the file.  
+**dfs.replication** – Here I am using a replication factor of 2. That means for every file stored in HDFS, there will be one redundant replication of that file on some other node in the cluster.  
+**dfs.namenode.name.dir** – This directory is used by Namenode to store its metadata file.  Here i manually created this directory /hadoop-data/hadoopuser/hdfs/namenode on master and slave node, and use the directory location for this configuration.  
+**dfs.datanode.data.dir** – This directory is used by Datanode to store hdfs data blocks.  Here i manually created this directory /hadoop-data/hadoopuser/hdfs/datanode on master and slave node, and use the directory location for this configuration.  
+Create NameNode folder on master and on each node DataNode directories  
+**$ mkdir -p /dfs/nn && mkdir -p /dfs/dn && mkdir -p /dfs/tmp**  
+**$ chmod -R ubuntu:ubuntu /dfs/nn && chmod -R ubuntu:ubuntu /dfs/dn && && chmod -R ubuntu:ubuntu /dfs/tmp**  
+**$ vi /home/ubuntu/hadoop/etc/hadoop/hdfs-site.xml**  
+```xml
+<configuration>
+<property>
+ <name>dfs.replication</name>
+  <value>2</value>
+ <description>Default block replication.
+  The actual number of replications can be specified when the file is created.
+  The default is used if replication is not specified in create time.
+ </description>
+</property>
+<property>
+ <name>dfs.namenode.name.dir</name>
+  <value>/dfs/nn</value>
+ <description>Determines where on the local filesystem the DFS name node should store the name table(fsimage)</description>
+</property>
+<property>
+ <name>dfs.datanode.data.dir</name>
+  <value>/dfs/dn</value>
+ <description>Determines where on the local filesystem an DFS data node should store its blocks</description>
+</property>
+</configuration>
+```  
+
+7. Add yarn-site.xml on Master and Slave Nodes.  This file is required for a Node to work as a Yarn Node.  Master and slave nodes should all be using the same value for the following properties,  and should be pointing to master node only.  
+**$ vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml**  
+```xml
+<configuration>
+<property>
+ <name>yarn.nodemanager.aux-services</name>
+ <value>mapreduce_shuffle</value>
+</property>
+<property>
+ <name>yarn.resourcemanager.scheduler.address</name>
+ <value>node1:8030</value>
+</property>.
+<property>
+ <name>yarn.resourcemanager.address</name>
+ <value>node1:8032</value>
+</property>
+<property>
+  <name>yarn.resourcemanager.webapp.address</name>
+  <value>node1:8088</value>
+</property>
+<property>
+  <name>yarn.resourcemanager.resource-tracker.address</name>
+  <value>node1:8031</value>
+</property>
+<property>	
+  <name>yarn.resourcemanager.admin.address</name>
+  <value>node1:8033</value>
+</property>
+</configuration>
+```  
+
+8. Add slaves file on Master node only. Add just name, or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.  
+**$ vi /home/ubuntu/hadoop/etc/hadoop/slaves**  
+**node1**  
+**node2**  
+**node3**  
+
+9. Format the Namenode
+Before starting the cluster, we need to format the Namenode. Use the following command only on master node:
+**$ hdfs namenode -format**  
+
+10. Start the HDFS (Distributed Format System)  
+Run the following on master node command to start the HDFS.
+You should see the output to make sure that it tries to start datanode on slave nodes one by one  
+**$ /home/ubuntu/hadoop/sbin/start-dfs.sh**  
+![](https://i.imgur.com/lzrB415.jpg)  
+
+11. The output of this command should list NameNode, SecondaryNameNode, DataNode on master node, and DataNode on all slave nodes. If you don’t see the expected output, review the log files listed in Troubleshooting section.  
+**$ su - ubuntu**  
+**$ jps**  
+![](https://i.imgur.com/Zr63RPC.jpg)  
+
+## Start the Yarn MapReduce and Job tracker ##  
+1.Run the following command to start the Yarn mapreduce framework.
+**$ /home/ubuntu/hadoop/sbin/start-yarn.sh**  
+To validate the success, run jps command again on master nodes, and slave node.The output of this command should list NodeManager, ResourceManager on master node, and NodeManager, on all slave nodes.  If you don’t see the expected output, review the log files listed in Troubleshooting section. 
+ 
+2.Run simple job “find pi”  
+**$ /hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar pi 1 1**  
+
+
+
+
