@@ -203,7 +203,6 @@ To validate the success, run jps command again on master nodes, and slave node.T
 
 3. Run simple jobs “pi and wordcount”  
 **$ hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar pi 1 1**  
-
 **$ hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar wordcount /input /output**  
 
 ## Monitor Hadoop ResourseManage and Hadoop NameNode via web ##  
