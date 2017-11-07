@@ -199,6 +199,8 @@ To validate the success, run jps command again on master nodes, and slave node.T
 
 ## Monitor Hadoop ResourseManage and Hadoop NameNode via web-version ##  
 If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view of ResourceManager and NameNode which are usually used by hadoop administrators. Open your default browser and visit to the following links from any of the node.  
-For ResourceManager – http://node1:8088  
+**For ResourceManager –** http://node1:8088  
 ![](https://i.imgur.com/U31Nsd8.jpg)  
 
+**For NameNode –** http://node1:50070  
+![](https://i.imgur.com/Ee4a35v.jpg)
