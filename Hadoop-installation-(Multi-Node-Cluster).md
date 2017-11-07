@@ -188,7 +188,7 @@ You should see the output to make sure that it tries to start datanode on slave 
 **$ jps**  
 ![](https://i.imgur.com/Zr63RPC.jpg)  
 
-3. If you need stop HDFS demonds you can alway do this by:  
+3. If you need stop HDFS demons you can always do this by:  
 **$ /home/ubuntu/hadoop/sbin/stop-dfs.sh**  
 
 ## Start the Yarn MapReduce and Job tracker ##  
