@@ -1,4 +1,9 @@
 ## Prerequisites ###
+* Ubuntu 14.04
+* Hadoop-2.6.5
+* Java 8
+* SSH
+
 1. Install VirtualBox
 https://www.virtualbox.org/wiki/Downloads
 
