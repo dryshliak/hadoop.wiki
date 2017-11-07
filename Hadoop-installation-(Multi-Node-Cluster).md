@@ -197,7 +197,7 @@ You should see the output to make sure that it tries to start datanode on slave 
 To validate the success, run jps command again on master nodes, and slave node.The output of this command should list **NodeManager**, **ResourceManager** on master node, and **NodeManager**, on all slave nodes.  If you don’t see the expected output, review the log files listed in Troubleshooting section.  
 ![](https://i.imgur.com/DZOVAnH.jpg)  
 
-2. If you need stop YARN services:
+2. If you need stop YARN services:  
 **$ /home/ubuntu/hadoop/sbin/stop-yarn.sh**  
 
 3. Run simple jobs “pi and wordcount”  
