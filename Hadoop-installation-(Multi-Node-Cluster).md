@@ -194,14 +194,16 @@ You should see the output to make sure that it tries to start datanode on slave 
 To validate the success, run jps command again on master nodes, and slave node.The output of this command should list **NodeManager**, **ResourceManager** on master node, and **NodeManager**, on all slave nodes.  If you don’t see the expected output, review the log files listed in Troubleshooting section.  
 ![](https://i.imgur.com/DZOVAnH.jpg)
  
-2.Run simple job “find pi”  
-**$ /hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar pi 1 1**  
+2.Run simple jobs “pi and wordcount”  
+**$ hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar pi 1 1**  
 
-## Monitor Hadoop ResourseManage and Hadoop NameNode via web-version ##  
+**$ hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar wordcount /input /output**  
+
+## Monitor Hadoop ResourseManage and Hadoop NameNode via web##  
 If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view of ResourceManager and NameNode which are usually used by hadoop administrators. Open your default browser and visit to the following links from any of the node.  
 
 **For ResourceManager –** http://node1:8088  
 ![](https://i.imgur.com/U31Nsd8.jpg)  
 
-**For NameNode –** http://node1:50070  
+**web UI of the NameNode daemon –** http://node1:50070  
 ![](https://i.imgur.com/Ee4a35v.jpg)
