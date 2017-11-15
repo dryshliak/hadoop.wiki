@@ -112,7 +112,7 @@ Add/update core-site.xml on Master and Slave nodes with following options.  Mast
 
 Create **NameNode** folder on master and on each node DataNode directories  
 **$ mkdir -p /dfs/nn && mkdir -p /dfs/dn && mkdir -p /dfs/tmp**  
-**$ chmod -R ubuntu:ubuntu /dfs/nn && chmod -R ubuntu:ubuntu /dfs/dn && && chmod -R ubuntu:ubuntu /dfs/tmp**  
+**$ chown -R ubuntu:ubuntu /dfs/nn && chown -R ubuntu:ubuntu /dfs/dn && chown -R ubuntu:ubuntu /dfs/tmp**  
 **$ vi /home/ubuntu/hadoop/etc/hadoop/hdfs-site.xml**  
 ```xml
 <configuration>
@@ -202,8 +202,8 @@ To validate the success, run jps command again on master nodes, and slave node.T
 **$ /home/ubuntu/hadoop/sbin/stop-yarn.sh**  
 
 3. Run simple jobs “pi and wordcount”  
-**$ hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar pi 1 1**  
-**$ hadoop jar/home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar wordcount /input /output**  
+**$ hadoop jar /home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar pi 1 1**  
+**$ hadoop jar /home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar wordcount /input /output**  
 
 ## Monitor Hadoop ResourseManage and Hadoop NameNode via web ##  
 If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view of ResourceManager and NameNode which are usually used by hadoop administrators. Open your default browser and visit to the following links from any of the node.  
