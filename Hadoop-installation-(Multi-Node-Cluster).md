@@ -26,7 +26,7 @@ You can face with recognition second adapter to resolve this please read this [a
 **sudo service ufw stop && sudo ufw disable**
 
 7. Before starting of installing any applications or softwares, please  makes sure your list of packages from all repositories and PPA’s is up to date or if not update them by using this command:  
-**apt-get update && apt-get dist-upgrade -y**
+**sudo apt-get update && sudo apt-get dist-upgrade -y**
 
 8. Install Oracle Java JDK 1.8  
 **sudo add-apt-repository ppa:webupd8team/java**  
