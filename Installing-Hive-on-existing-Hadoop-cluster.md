@@ -69,6 +69,13 @@ vi ~/hive/conf/hive-default.xml
 ```
 ```xml
   <property>
+    <name>hive.execution.engine</name>
+    <value>mr</value>
+    <description>
+      Expects one of [mr, tez, spark].
+      Chooses execution engine. Options are: mr (Map reduce, default)</description>
+  </property>
+  <property>
     <name>javax.jdo.option.ConnectionURL</name>
     <value>jdbc:mysql://localhost/metastore?createDatabaseIfNotExist=true&amp;useSSL=false</value>
     <description>metadata is stored in a MySQL server</description>
@@ -90,3 +97,16 @@ vi ~/hive/conf/hive-default.xml
   </property>
 ```
 
+11. Create Hive database directore on HDFS
+```bash
+hdfs dfs -mkdir /user/
+hdfs dfs -mkdir /user/hive
+hdfs dfs -mkdir /user/hive/warehouse
+hdfs dfs -mkdir /tmp
+```
+
+12. Now run hive command and you should see "hive>" prompt.
+```bash
+hive
+hive>
+```
