@@ -1,3 +1,4 @@
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Apache_Hive_logo.svg/1000px-Apache_Hive_logo.svg.png)
 ## Prerequisites ###
 * Existing Hadoop cluster
 * Hive release
@@ -32,14 +33,28 @@ echo 'export HADOOP_HOME=/home/ubuntu/hadoop' >> ~/hive/conf/hive-env.sh
 echo 'export HIVE_CONF_DIR=/home/ubuntu/hive/conf' >> ~/hive/conf/hive-env.sh
 ```
 
-6. Installing MySQL database for Hive metastore. During installation it will ask you to set database user “root” password. Set it and note it down
+6. Installing MySQL database for Hive metastore and mysql java connector. During installation it will ask you to set database user “root” password. Set it and note it down
 ![](https://i.imgur.com/b9AQBV8.jpg)
 ```bash
 sudo apt-get install mysql-server -y
 sudo apt-get install libmysql-java
 ```
 
-5. Modify hive-default.xml file
+7. Create link or copy MySQL java connector in Hive library folder
+```bash
+cp /usr/share/java/mysql-connector-java.jar $HIVE_HOME/lib
+```
+
+8. Starting MySQL service
+```bash
+sudo service mysql start
+sudo service mysql status
+```
+
+9. Connect to MySQL and create metastore database for Hive
+
+
+12. Modify hive-default.xml file
 ```bash
 cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
 vi ~/hive/conf/hive-default.xml
