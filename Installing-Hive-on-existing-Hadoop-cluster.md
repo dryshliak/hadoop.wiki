@@ -32,6 +32,13 @@ echo 'export HADOOP_HOME=/home/ubuntu/hadoop' >> ~/hive/conf/hive-env.sh
 echo 'export HIVE_CONF_DIR=/home/ubuntu/hive/conf' >> ~/hive/conf/hive-env.sh
 ```
 
+6. Installing MySQL database for Hive metastore. Durring MySQL installation you will need to enter root password  
+![](https://i.imgur.com/b9AQBV8.jpg)
+```bash
+sudo apt-get install mysql-server -y
+sudo apt-get install libmysql-java
+```
+
 5. Modify hive-default.xml file
 ```bash
 cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
