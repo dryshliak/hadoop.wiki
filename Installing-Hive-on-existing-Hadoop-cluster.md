@@ -5,12 +5,13 @@
 
 1. Choice node where installed less hadoop services
   
-2. Release you can download from Apache site http://www.apache.org/dyn/closer.cgi/hive/  
-**$ cd /home/ubuntu**  
-**$ wget http://apache.ip-connect.vn.ua/hive/hive-2.3.2/apache-hive-2.3.2-bin.tar.gz**  
-**$ tar xvzf apache-hive-2.3.2-bin.tar.gz**  
-**$ mv apache-hive-2.3.1-bin hive**  
-
+2. Release you can download from Apache site http://www.apache.org/dyn/closer.cgi/hive/
+```bash
+cd /home/ubuntu
+wget http://apache.ip-connect.vn.ua/hive/hive-2.3.2/apache-hive-2.3.2-bin.tar.gz
+tar xvzf apache-hive-2.3.2-bin.tar.gz
+mv apache-hive-2.3.1-bin hive
+```
 3. Setup Hive Environment  
 ```bash
 sudo echo 'HIVE_HOME="/home/dryshliak/hive"' >> /etc/environment
@@ -27,4 +28,5 @@ vi ~/hive/hive-env.sh
 add below lines at the end of hive-env.sh file  
 ```bash
 echo 'export HADOOP_HOME=/home/ubuntu/hadoop' >> ~/hive/hive-env.sh
+echo 'export HIVE_CONF_DIR=/home/ubuntu/hive/conf' >> ~/hive/hive-env.sh
 ```
