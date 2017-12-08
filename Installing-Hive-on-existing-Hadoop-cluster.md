@@ -23,6 +23,7 @@ echo 'export CLASSPATH=$CLASSPATH:/home/dryshliak/hive/lib/*:.' >> ~/.bashrc
 4. Modidy hive-env.sh file
 ```bash
 cp ~/hive/hive-env.sh.template ~/hive-env.sh
+chmod +x hive-env.sh
 vi ~/hive/hive-env.sh
 ```
 add below lines at the end of hive-env.sh file  
