@@ -52,8 +52,15 @@ sudo service mysql status
 ```
 
 9. Connect to MySQL and create metastore database for Hive
-
-
+```bash
+mysql -u root -p<password>
+mysql> CREATE DATABASE metastore;
+mysql> USE metastore;
+mysql> SOURCE /home/ubuntu/hive/scripts/metastore/upgrade/mysql/hive-schema-2.3.0.mysql.sql
+mysql> CREATE USER 'hive'@'%' IDENTIFIED BY '<hive password>';
+mysql> GRANT all on *.* to 'hive'@localhost identified by 'hive';
+mysql> flush privileges;
+```
 12. Modify hive-default.xml file
 ```bash
 cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
