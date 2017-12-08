@@ -20,9 +20,9 @@ echo 'export PATH=$HIVE_HOME/bin:$PATH' >> ~/.bashrc
 echo 'export CLASSPATH=$CLASSPATH:/home/dryshliak/hadoop/lib/*:.' >> ~/.bashrc
 echo 'export CLASSPATH=$CLASSPATH:/home/dryshliak/hive/lib/*:.' >> ~/.bashrc
 ```
-3. Modidy hive-env.sh file
+4. Modidy hive-env.sh file
 ```bash
-cp ~/hive/hive-env.sh.template ~/hive-env.sh**
+cp ~/hive/hive-env.sh.template ~/hive-env.sh
 vi ~/hive/hive-env.sh
 ```
 add below lines at the end of hive-env.sh file  
@@ -30,3 +30,11 @@ add below lines at the end of hive-env.sh file
 echo 'export HADOOP_HOME=/home/ubuntu/hadoop' >> ~/hive/hive-env.sh
 echo 'export HIVE_CONF_DIR=/home/ubuntu/hive/conf' >> ~/hive/hive-env.sh
 ```
+
+5. Modify hive-default.xml file
+```bash
+cp ~/hive/hive-default.xml.template ~/hive-default.xml
+vi ~/hive/hive-default.xml
+```
+
+
