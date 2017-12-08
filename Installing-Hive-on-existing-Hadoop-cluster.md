@@ -108,5 +108,4 @@ hdfs dfs -mkdir /tmp
 12. Now run hive command and you should see "hive>" prompt.
 ```bash
 hive
-hive>
 ```
