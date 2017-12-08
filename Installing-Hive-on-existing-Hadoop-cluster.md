@@ -18,3 +18,11 @@
 **$ echo 'export CLASSPATH=$CLASSPATH:/home/dryshliak/hadoop/lib/*:.' >> ~/.bashrc**  
 **$ echo 'export CLASSPATH=$CLASSPATH:/home/dryshliak/hive/lib/*:.' >> ~/.bashrc**  
 
+3. Modidy hive-env.sh file  
+**$ cp ~/hive/hive-env.sh.template ~/hive-env.sh**  
+
+add below lines at the end of hive-env.sh file  
+**$ vi ~/hive/hive-env.sh**  
+```bash
+echo 'export HADOOP_HOME=/home/ubuntu/hadoop' >> ~/hive/hive-env.sh
+```
