@@ -108,9 +108,12 @@ hdfs dfs -mkdir /user/
 hdfs dfs -mkdir /user/hive
 hdfs dfs -mkdir /user/hive/warehouse
 hdfs dfs -mkdir /tmp
+hdfs dfs -chmod g+w /user/hive/warehouse
+hdfs dfs -chmod g+w /tmp
 ```
 
 12. Now run hive command and you should see "hive>" prompt.
 ```bash
 hive
+hive>show tables;
 ```
