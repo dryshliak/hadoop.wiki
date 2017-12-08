@@ -28,14 +28,14 @@ vi ~/hive/hive-env.sh
 ```
 add below lines at the end of hive-env.sh file  
 ```bash
-echo 'export HADOOP_HOME=/home/ubuntu/hadoop' >> ~/hive/hive-env.sh
-echo 'export HIVE_CONF_DIR=/home/ubuntu/hive/conf' >> ~/hive/hive-env.sh
+echo 'export HADOOP_HOME=/home/ubuntu/hadoop' >> ~/hive/conf/hive-env.sh
+echo 'export HIVE_CONF_DIR=/home/ubuntu/hive/conf' >> ~/hive/conf/hive-env.sh
 ```
 
 5. Modify hive-default.xml file
 ```bash
-cp ~/hive/hive-default.xml.template ~/hive-default.xml
-vi ~/hive/hive-default.xml
+cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
+vi ~/hive/conf/hive-default.xml
 ```
 
 
