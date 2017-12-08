@@ -61,10 +61,32 @@ mysql> CREATE USER 'hive'@'%' IDENTIFIED BY '<hive password>';
 mysql> GRANT all on *.* to 'hive'@localhost identified by 'hive';
 mysql> flush privileges;
 ```
-12. Modify hive-default.xml file
+
+10. Add/update below lines in hive-default.xml file. Please note that these properties may already exist in that case you should delete those properties and add this one. Or else you may get error.
 ```bash
 cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
 vi ~/hive/conf/hive-default.xml
 ```
-
+```xml
+  <property>
+    <name>javax.jdo.option.ConnectionURL</name>
+    <value>jdbc:mysql://localhost/metastore?createDatabaseIfNotExist=true&amp;useSSL=false</value>
+    <description>metadata is stored in a MySQL server</description>
+  </property>
+  <property>
+    <name>javax.jdo.option.ConnectionDriverName</name>
+    <value>com.mysql.jdbc.Driver</value>
+    <description>Driver class name for a JDBC metastore</description>
+  </property>
+  <property>
+    <name>javax.jdo.option.ConnectionUserName</name>
+    <value>hive</value>
+    <description>Username to use against metastore database</description>
+  </property>
+  <property>
+    <name>javax.jdo.option.ConnectionPassword</name>
+    <value>password</value>
+    <description>password to use against metastore database</description>
+  </property>
+```
 
