@@ -69,6 +69,11 @@ vi ~/hive/conf/hive-default.xml
 ```
 ```xml
   <property>
+    <name>hive.exec.local.scratchdir</name>
+    <value>/tmp/hive_temp</value>
+    <description>Local scratch space for Hive jobs</description>
+  </property>
+  <property>
     <name>hive.execution.engine</name>
     <value>mr</value>
     <description>
