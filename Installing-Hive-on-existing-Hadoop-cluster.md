@@ -1,4 +1,4 @@
-![](https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Apache_Hive_logo.svg/1000px-Apache_Hive_logo.svg.png)
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Apache_Hive_logo.svg/200px-Apache_Hive_logo.svg.png)
 ## Prerequisites ###
 * Existing Hadoop cluster
 * Hive release
