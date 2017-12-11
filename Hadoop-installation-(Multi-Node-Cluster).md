@@ -76,7 +76,7 @@ ssh node3
 2. Download vesion 2.6.5 and Install Hadoop binaries on Master and Slave nodes
 ```bash
 cd /home/ubuntu
-wget http://apache.ip-connect.vn.ua/hadoop/common/hadoop-2.6.5/hadoop-2.6.5.tar.gz**  
+wget http://apache.ip-connect.vn.ua/hadoop/common/hadoop-2.6.5/hadoop-2.6.5.tar.gz
 tar xvf hadoop-2.6.5.tar.gz
 mv hadoop-2.6.5 hadoop
 ```
