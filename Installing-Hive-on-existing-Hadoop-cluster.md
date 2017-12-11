@@ -17,11 +17,18 @@ mv apache-hive-2.3.2-bin hive
 ```bash
 su - -c "echo 'HIVE_HOME="/home/ubuntu/hive"' >> /etc/environment"
 su - -c "echo 'HIVE_CONF_DIR="/home/ubuntu/hive/conf"' >> /etc/environment"
-echo 'export PATH=$HIVE_HOME/bin:$PATH' >> ~/.bashrc
+echo 'export PATH=/home/ubuntu/hive/bin:$PATH' >> ~/.bashrc
 echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hadoop/lib/*:.' >> ~/.bashrc
 echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hive/lib/*:.' >> ~/.bashrc
 ```
-4. Modidy hive-env.sh file
+
+4. To check environment variableplease relogin and try
+```bash
+echo $HIVE_HOME
+echo $HIVE_CONF_DIR
+```
+
+5. Modidy hive-env.sh file
 ```bash
 cp ~/hive/conf/hive-env.sh.template ~/hive/conf/hive-env.sh
 chmod +x ~/hive/conf/hive-env.sh
