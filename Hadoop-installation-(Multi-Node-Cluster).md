@@ -1,3 +1,4 @@
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Hadoop_logo.svg/500px-Hadoop_logo.svg.png)
 ## Prerequisites ###
 * Three node (min 1 Gb per node)
 * Ubuntu 14.04
