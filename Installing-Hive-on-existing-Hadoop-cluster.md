@@ -22,7 +22,7 @@ echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hadoop/lib/*:.' >> ~/.bashrc
 echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hive/lib/*:.' >> ~/.bashrc
 ```
 
-4. To check environment variableplease relogin and try
+4. To check environment variable please relogin and try below
 ```bash
 echo $HIVE_HOME
 echo $HIVE_CONF_DIR
