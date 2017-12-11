@@ -88,7 +88,7 @@ Add/update core-site.xml on Master and Slave nodes with following options.  Mast
 ```  
 
 5. Add/update mapred-site.xml on Master node only with following options.  
-**$ vi /home/dryshliak/hadoop/etc/hadoop/mapred-site.xml**  
+**$ vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml**  
 ```xml
 <configuration>
  <property>
