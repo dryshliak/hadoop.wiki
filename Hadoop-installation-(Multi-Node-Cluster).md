@@ -88,8 +88,8 @@ sudo echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/bash.ba
 4. Update Configuration Files  
 Add/update core-site.xml on Master and Slave nodes with following options.  Master and slave nodes should all be using the same value for this property fs.defaultFS,  and should be pointing to master node only.
 ```bash
-$ vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml
-```bash
+vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml
+```
 ```xml
 <configuration>
 <property>
@@ -107,7 +107,9 @@ $ vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml
 ```  
 
 5. Add/update mapred-site.xml on Master node only with following options.  
-**$ vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml**  
+```bash
+vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
+```
 ```xml
 <configuration>
  <property>
@@ -129,10 +131,12 @@ $ vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml
 **dfs.namenode.name.dir** – This directory is used by Namenode to store its metadata file.  Here i manually created this directory /hadoop-data/hadoopuser/hdfs/namenode on master and slave node, and use the directory location for this configuration.  
 **dfs.datanode.data.dir** – This directory is used by Datanode to store hdfs data blocks.  Here i manually created this directory /hadoop-data/hadoopuser/hdfs/datanode on master and slave node, and use the directory location for this configuration.  
 
-Create **NameNode** folder on master and on each node DataNode directories  
-**$ mkdir -p /dfs/nn && mkdir -p /dfs/dn && mkdir -p /dfs/tmp**  
-**$ chown -R ubuntu:ubuntu /dfs/nn && chown -R ubuntu:ubuntu /dfs/dn && chown -R ubuntu:ubuntu /dfs/tmp**  
-**$ vi /home/ubuntu/hadoop/etc/hadoop/hdfs-site.xml**  
+Create **NameNode** folder on master and on each node DataNode directories
+```bash
+mkdir -p /dfs/nn && mkdir -p /dfs/dn && mkdir -p /dfs/tmp
+chown -R ubuntu:ubuntu /dfs/nn && chown -R ubuntu:ubuntu /dfs/dn && chown -R ubuntu:ubuntu /dfs/tmp
+vi /home/ubuntu/hadoop/etc/hadoop/hdfs-site.xml
+```
 ```xml
 <configuration>
 <property>
@@ -157,7 +161,9 @@ Create **NameNode** folder on master and on each node DataNode directories
 ```  
 
 7. Add yarn-site.xml on Master and Slave Nodes.  This file is required for a Node to work as a Yarn Node.  Master and slave nodes should all be using the same value for the following properties,  and should be pointing to master node only.  
-**$ vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml**  
+```bash
+vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
+```
 ```xml
 <configuration>
 <property>
@@ -187,38 +193,52 @@ Create **NameNode** folder on master and on each node DataNode directories
 </configuration>
 ```  
 
-8. Add slaves file on Master node only. Add just name, or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.  
-**$ vi /home/ubuntu/hadoop/etc/hadoop/slaves**  
-**node1**  
-**node2**  
-**node3**  
+8. Add slaves file on Master node only. Add just name, or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
+```bash
+vi /home/ubuntu/hadoop/etc/hadoop/slaves**  
+node1
+node2
+node3
+```
 
 9. Format the Namenode
 Before starting the cluster, we need to format the Namenode. Use the following command only on master node:  
-**$ hdfs namenode -format**  
+```bash
+hdfs namenode -format
+```
 
 ## Start the HDFS (Distributed Format System) ##
 1. Run the following on master node command to start the HDFS.
-You should see the output to make sure that it tries to start datanode on slave nodes one by one  
-**$ /home/ubuntu/hadoop/sbin/start-dfs.sh**  
+You should see the output to make sure that it tries to start datanode on slave nodes one by one
+```bash
+/home/ubuntu/hadoop/sbin/start-dfs.sh
+```
 ![](https://i.imgur.com/lzrB415.jpg)  
 
-2. The output of this command should list **NameNode**, **SecondaryNameNode**, **DataNode** on master node, and **DataNode** on all slave nodes. If you don’t see the expected output, review the log files listed in Troubleshooting section.  
-**$ su - ubuntu**  
-**$ jps**  
+2. The output of this command should list **NameNode**, **SecondaryNameNode**, **DataNode** on master node, and **DataNode** on all slave nodes. If you don’t see the expected output, review the log files listed in Troubleshooting section.
+```bash
+su - ubuntu
+jps
+```
 ![](https://i.imgur.com/Zr63RPC.jpg)  
 
 3. If you need stop HDFS demons you can always do this by:  
-**$ /home/ubuntu/hadoop/sbin/stop-dfs.sh**  
+```bash
+/home/ubuntu/hadoop/sbin/stop-dfs.sh
+```
 
 ## Start the Yarn MapReduce and Job tracker ##  
 1. Run the following command to start the Yarn mapreduce framework.
-**$ /home/ubuntu/hadoop/sbin/start-yarn.sh**  
+```bash
+/home/ubuntu/hadoop/sbin/start-yarn.sh
+```
 To validate the success, run jps command again on master nodes, and slave node.The output of this command should list **NodeManager**, **ResourceManager** on master node, and **NodeManager**, on all slave nodes.  If you don’t see the expected output, review the log files listed in Troubleshooting section.  
 ![](https://i.imgur.com/DZOVAnH.jpg)  
 
 2. If you need stop YARN services:  
-**$ /home/ubuntu/hadoop/sbin/stop-yarn.sh**  
+```bash
+/home/ubuntu/hadoop/sbin/stop-yarn.sh
+```
 
 ## Monitor Hadoop ResourseManage and Hadoop NameNode via web ##  
 If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view of ResourceManager and NameNode which are usually used by hadoop administrators. Open your default browser and visit to the following links from any of the node.  
