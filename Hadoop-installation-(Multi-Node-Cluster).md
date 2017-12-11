@@ -54,8 +54,8 @@ sudo vi /etc/environment
 ```
 
 10. On the first node will be to generate a ssh key for password-less login between master and slave nodes  
-#Generate a ssh key for **ubuntu** user
 ```bash
+#Generate a ssh key for **ubuntu** user
 ssh-keygen -t rsa -P ""
 #Authorize the key to enable password less ssh  
 cat /home/ubuntu/.ssh/id_rsa.pub >> /home/ubuntu/.ssh/authorized_keys  
@@ -72,19 +72,24 @@ ssh node3
 1. Next step we'll visit the Apache Hadoop Releases page to find the most recent stable release. Follow the binary for the current release:
 ![](https://i.imgur.com/aPcHJel.jpg)  
 
-2. Download vesion 2.6.5 and Install Hadoop binaries on Master and Slave nodes  
-**$ cd /home/ubuntu**  
-**$ wget http://apache.ip-connect.vn.ua/hadoop/common/hadoop-2.6.5/hadoop-2.6.5.tar.gz**  
-**$ tar xvf hadoop-2.6.5.tar.gz**  
-**$ mv hadoop-2.6.5 hadoop**  
-
-3. Setup Hadoop Environment on Master and Slave Nodes  
-**sudo echo 'HADOOP_HOME="/home/ubuntu/hadoop"' >> /etc/environment**  
-**sudo echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/bash.bashrc** 
+2. Download vesion 2.6.5 and Install Hadoop binaries on Master and Slave nodes
+```bash
+cd /home/ubuntu
+wget http://apache.ip-connect.vn.ua/hadoop/common/hadoop-2.6.5/hadoop-2.6.5.tar.gz**  
+tar xvf hadoop-2.6.5.tar.gz
+mv hadoop-2.6.5 hadoop
+```
+3. Setup Hadoop Environment on Master and Slave Nodes
+```bash
+sudo echo 'HADOOP_HOME="/home/ubuntu/hadoop"' >> /etc/environment
+sudo echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/bash.bashrc
+```
 
 4. Update Configuration Files  
-Add/update core-site.xml on Master and Slave nodes with following options.  Master and slave nodes should all be using the same value for this property fs.defaultFS,  and should be pointing to master node only.  
-**$ vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml**  
+Add/update core-site.xml on Master and Slave nodes with following options.  Master and slave nodes should all be using the same value for this property fs.defaultFS,  and should be pointing to master node only.
+```bash
+$ vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml
+```bash
 ```xml
 <configuration>
 <property>
