@@ -11,7 +11,7 @@
 cd /home/ubuntu
 wget http://apache.ip-connect.vn.ua/hive/hive-2.3.2/apache-hive-2.3.2-bin.tar.gz
 tar xvzf apache-hive-2.3.2-bin.tar.gz
-mv apache-hive-2.3.1-bin hive
+mv apache-hive-2.3.2-bin hive
 ```
 3. Setup Hive Environment  
 ```bash
@@ -23,9 +23,9 @@ echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hive/lib/*:.' >> ~/.bashrc
 ```
 4. Modidy hive-env.sh file
 ```bash
-cp ~/hive/hive-env.sh.template ~/hive-env.sh
-chmod +x hive-env.sh
-vi ~/hive/hive-env.sh
+cp ~/hive/conf/hive-env.sh.template ~/hive/conf/hive-env.sh
+chmod +x ~/hive/conf/hive-env.sh
+vi ~/hive/conf/hive-env.sh
 ```
 add below lines at the end of hive-env.sh file  
 ```bash
@@ -65,7 +65,7 @@ mysql> flush privileges;
 10. Add/update below lines in hive-default.xml file. Please note that these properties may already exist in that case you should delete those properties and add this one. Or else you may get error.
 ```bash
 cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
-vi ~/hive/conf/hive-default.xml
+vi ~/hive/conf/hive-site.xml
 ```
 ```xml
   <property>
