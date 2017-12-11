@@ -22,11 +22,15 @@ You can face with recognition second adapter to resolve this please read this [a
 
 5. On all instances you need to setup hosts files with FQDN names to resolve local dns names on each node (as explained [here](https://github.com/DigitalOcean-User-Projects/Articles-and-Tutorials/blob/master/set_hostname_fqdn_on_ubuntu_centos.md#setting-the-fully-qualified-domain-name-fqdn)) and also remove this line **127.0.1.1<---->"node name"**
 
-6. Disable firewall  
-**sudo service ufw stop && sudo ufw disable**
+6. Disable firewall
+```bash
+sudo service ufw stop && sudo ufw disable
+```
 
-7. Before starting of installing any applications or softwares, please  makes sure your list of packages from all repositories and PPA’s is up to date or if not update them by using this command:  
-**sudo apt-get update && sudo apt-get dist-upgrade -y**
+7. Before starting of installing any applications or softwares, please  makes sure your list of packages from all repositories and PPA’s is up to date or if not update them by using this command:
+```bash
+sudo apt-get update && sudo apt-get dist-upgrade -y
+```
 
 8. Install Oracle Java JDK 1.8  
 **sudo add-apt-repository ppa:webupd8team/java**  
@@ -200,11 +204,6 @@ To validate the success, run jps command again on master nodes, and slave node.T
 
 2. If you need stop YARN services:  
 **$ /home/ubuntu/hadoop/sbin/stop-yarn.sh**  
-
-3. Run simple jobs “pi and wordcount”  
-**$ hadoop jar /home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar pi 1 1**  
-**$ hadoop jar /home/ubuntu/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.6.5.jar wordcount /input /output**  
-**$ hadoop fs -cat /output/part-r-00000**
 
 ## Monitor Hadoop ResourseManage and Hadoop NameNode via web ##  
 If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view of ResourceManager and NameNode which are usually used by hadoop administrators. Open your default browser and visit to the following links from any of the node.  
