@@ -195,7 +195,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
 
 8. Add slaves file on Master node only. Add just name, or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
 ```bash
-vi /home/ubuntu/hadoop/etc/hadoop/slaves**  
+vi /home/ubuntu/hadoop/etc/hadoop/slaves
 node1
 node2
 node3
