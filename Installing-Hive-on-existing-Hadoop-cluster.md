@@ -49,7 +49,7 @@ sudo apt-get install libmysql-java
 
 7. Create link or copy MySQL java connector in Hive library folder
 ```bash
-cp /usr/share/java/mysql-connector-java.jar $HIVE_HOME/lib
+cp /usr/share/java/mysql-connector-java.jar /home/ubuntu/hive/lib
 ```
 
 8. Starting MySQL service
