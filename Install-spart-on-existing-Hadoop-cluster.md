@@ -15,9 +15,9 @@ mv spark-2.1.2-bin-without-hadoop spark
 ```bash
 cp ~/spark/conf/spark-defaults.conf.template ~/spark/conf/spark-defaults.conf
 cp ~/spark/conf/spark-env.sh.template ~/spark/conf/spark-env.sh
-echo "export HADOOP_HOME=/home/ubuntu/hadoop/" >> /home/{your_user}/spark/conf/spark-env.sh
-echo "export HADOOP_CONF_DIR=$HADOOP_HOME/conf/” >> /home/{your_user}/spark/conf/spark-env.sh
-echo "export SPARK_HOME=/home/ubuntu/spark/" >> /home/{your_user}/spark/conf/spark-env.sh
+echo "export HADOOP_HOME=/home/ubuntu/hadoop/" >> /home/ubuntu/spark/conf/spark-env.sh
+echo "export HADOOP_CONF_DIR=$HADOOP_HOME/conf/” >> /home/ubuntu/spark/conf/spark-env.sh
+echo "export SPARK_HOME=/home/ubuntu/spark/" >> /home/ubuntu/spark/conf/spark-env.sh
 hc=`hadoop classpath`; echo "export SPARK_DIST_CLASSPATH=$hc" >> /home/ubuntu/spark/conf/spark-env.sh
 ```
 
