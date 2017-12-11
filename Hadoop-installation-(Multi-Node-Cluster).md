@@ -32,31 +32,41 @@ sudo service ufw stop && sudo ufw disable
 sudo apt-get update && sudo apt-get dist-upgrade -y
 ```
 
-8. Install Oracle Java JDK 1.8  
-**sudo add-apt-repository ppa:webupd8team/java**  
-**sudo apt-get update**  
-**sudo apt-get -y install oracle-java8-installer**  
+8. Install Oracle Java JDK 1.8
+```bash
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get -y install oracle-java8-installer
+```
 
-9. Check Java configuration  
-**java –version**  
+9. Check Java configuration
+```bash
+java –version
+```
 ![](https://i.imgur.com/0jCFHHY.jpg)  
-**readlink -f /usr/bin/java | sed "s:bin/java::"**  
+```bash
+readlink -f /usr/bin/java | sed "s:bin/java::"
+```
 ![](https://i.imgur.com/a4csrTh.jpg)  
-Copy Java path (for example **JAVA_HOME="/usr/lib/jvm/java-8-oracle"**) into:  
-**sudo vi /etc/environment**  
+Copy Java path (for example **JAVA_HOME="/usr/lib/jvm/java-8-oracle"**) into:
+```bash
+sudo vi /etc/environment
+```
 
 10. On the first node will be to generate a ssh key for password-less login between master and slave nodes  
-#Generate a ssh key for **ubuntu** user  
-**$ ssh-keygen -t rsa -P ""**  
+#Generate a ssh key for **ubuntu** user
+```bash
+ssh-keygen -t rsa -P ""
 #Authorize the key to enable password less ssh  
-$ cat /home/ubuntu/.ssh/id_rsa.pub >> /home/ubuntu/.ssh/authorized_keys  
-**$ chmod 600 /home/ubuntu/.ssh/authorized_keys**  
+cat /home/ubuntu/.ssh/id_rsa.pub >> /home/ubuntu/.ssh/authorized_keys  
+chmod 600 /home/ubuntu/.ssh/authorized_keys
 #Copy this key to node2 and node3 to enable password less ssh  
-**$ ssh-copy-id -i ~/.ssh/id_rsa.pub node2**  
-**$ ssh-copy-id -i ~/.ssh/id_rsa.pub node3**  
+ssh-copy-id -i ~/.ssh/id_rsa.pub node2
+ssh-copy-id -i ~/.ssh/id_rsa.pub node3
 #Make sure you can do a password less ssh using following command.  
-**$ ssh node2**  
-**$ ssh node3**  
+ssh node2
+ssh node3
+```
 
 ## Installing Hadoop ##  
 1. Next step we'll visit the Apache Hadoop Releases page to find the most recent stable release. Follow the binary for the current release:
