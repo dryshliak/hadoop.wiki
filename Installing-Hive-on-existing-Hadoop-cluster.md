@@ -15,11 +15,11 @@ mv apache-hive-2.3.1-bin hive
 ```
 3. Setup Hive Environment  
 ```bash
-sudo echo 'HIVE_HOME="/home/dryshliak/hive"' >> /etc/environment
-sudo echo 'HIVE_CONF_DIR="/home/dryshliak/hive/conf"' >> /etc/environment
+sudo echo 'HIVE_HOME="/home/ubuntu/hive"' >> /etc/environment
+sudo echo 'HIVE_CONF_DIR="/home/ubuntu/hive/conf"' >> /etc/environment
 echo 'export PATH=$HIVE_HOME/bin:$PATH' >> ~/.bashrc
-echo 'export CLASSPATH=$CLASSPATH:/home/dryshliak/hadoop/lib/*:.' >> ~/.bashrc
-echo 'export CLASSPATH=$CLASSPATH:/home/dryshliak/hive/lib/*:.' >> ~/.bashrc
+echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hadoop/lib/*:.' >> ~/.bashrc
+echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hive/lib/*:.' >> ~/.bashrc
 ```
 4. Modidy hive-env.sh file
 ```bash
