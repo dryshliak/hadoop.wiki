@@ -64,8 +64,8 @@ mysql -u root -p<password>
 mysql> CREATE DATABASE metastore;
 mysql> USE metastore;
 mysql> SOURCE /home/ubuntu/hive/scripts/metastore/upgrade/mysql/hive-schema-2.3.0.mysql.sql
-mysql> CREATE USER 'hive'@'%' IDENTIFIED BY '<hive password>';
-mysql> GRANT all on *.* to 'hive'@localhost identified by 'hive';
+mysql> CREATE USER 'hive'@localhost IDENTIFIED BY '<hive password>';
+mysql> GRANT all on *.* to 'hive'@localhost;
 mysql> flush privileges;
 ```
 
