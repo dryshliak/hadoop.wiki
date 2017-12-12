@@ -95,7 +95,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml
 <configuration>
 <property>
   <name>hadoop.tmp.dir</name>
-   <value>/home/hadoopuser/tmp</value>
+   <value>/home/ubuntu/tmp</value>
   <description>Temporary Directory</description>
 </property>
 
