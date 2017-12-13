@@ -1,6 +1,7 @@
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Hadoop_logo.svg/500px-Hadoop_logo.svg.png)
 ## Prerequisites ###
 * Three node (min 1 Gb per node)
+* Disk space: 20GB
 * Ubuntu 14.04
 * Hadoop-2.6.5
 * Java 8
@@ -9,26 +10,26 @@
 1. Install VirtualBox
 https://www.virtualbox.org/wiki/Downloads
 
-2. Prepare three instance (for example ubuntu 14.04 LTS) appropriate version you can find by below URL  
+2. Prepare three instances (for example Ubuntu 14.04 LTS) appropriate version you can find by below URL  
 http://releases.ubuntu.com/14.04/ubuntu-14.04.5-server-amd64.iso
 
-3. Durring instance setup add secound adapter “Host-only Adapter” in Network
+3. During instance setup add second adapter “Host-only Adapter” in Network
 You can face with recognition second adapter to resolve this please read this [article](https://askubuntu.com/questions/778392/install-second-network-interface-on-virtualized-ubuntu-server)
 
 ![](https://i.imgur.com/yi80UB9.jpg)
 
-4. Durring installation choose OpenSSH server” to have ssh access to instances
+4. During installation choose OpenSSH server” to have ssh access to instances
 
 ![](https://i.imgur.com/Hw0IrTF.jpg)
 
-5. On all instances you need to setup hosts files with FQDN names to resolve local dns names on each node (as explained [here](https://github.com/DigitalOcean-User-Projects/Articles-and-Tutorials/blob/master/set_hostname_fqdn_on_ubuntu_centos.md#setting-the-fully-qualified-domain-name-fqdn)) and also remove this line **127.0.1.1<---->"node name"**
+5. On all instances you need to setup hosts files with FQDN names to resolve local DNS names on each node (as explained [here](https://github.com/DigitalOcean-User-Projects/Articles-and-Tutorials/blob/master/set_hostname_fqdn_on_ubuntu_centos.md#setting-the-fully-qualified-domain-name-fqdn)) and also remove this line **127.0.1.1<---->"node name"**
 
 6. Disable firewall
 ```bash
 sudo service ufw stop && sudo ufw disable
 ```
 
-7. Before starting of installing any applications or softwares, please  makes sure your list of packages from all repositories and PPA’s is up to date or if not update them by using this command:
+7. Before starting of installing any applications or software, please  makes sure your list of packages from all repositories and PPA’s is up to date or if not update them by using this command:
 ```bash
 sudo apt-get update && sudo apt-get dist-upgrade -y
 ```
@@ -194,7 +195,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
 </configuration>
 ```  
 
-8. Add slaves file on Master node only. Add just name, or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
+8. Add slaves file on Master node only. Add just name or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/slaves
 node1
@@ -229,7 +230,7 @@ jps
 ```
 
 ## Start the Yarn MapReduce and Job tracker ##  
-1. Run the following command to start the Yarn mapreduce framework.
+1. Run the following command to start the Yarn MapReduce framework.
 ```bash
 /home/ubuntu/hadoop/sbin/start-yarn.sh
 ```
@@ -242,7 +243,7 @@ To validate the success, run jps command again on master nodes, and slave node.T
 ```
 
 ## Monitor Hadoop ResourseManage and Hadoop NameNode via web ##  
-If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view of ResourceManager and NameNode which are usually used by hadoop administrators. Open your default browser and visit to the following links from any of the node.  
+If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view of ResourceManager and NameNode which are usually used by hadoop administrators. Open your default browser and visit the following links from any of the node.  
 
 **For ResourceManager –** http://node1:8088  
 ![](https://i.imgur.com/U31Nsd8.jpg)  
@@ -250,5 +251,5 @@ If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view 
 **web UI of the NameNode daemon –** http://node1:50070  
 ![](https://i.imgur.com/Ee4a35v.jpg)  
 
-## Troubleshooting the cluter: ##
+## Troubleshooting the cluster: ##
 By default, all logs for Hadoop gets stored in $HADOOP_HOME/logs. For any issue regarding installation, these logs will help to troubleshoot the cluster.
