@@ -49,3 +49,4 @@ chmod +x cloudera-manager-installer.bin
 9. Choice appropriate license for your purpose (recommend Cloudera Enterprise)
 ![](https://i.imgur.com/9jfeZ4o.jpg)
 
+10. Enter all FQDN node name which you want to see in cluster (include tho)
