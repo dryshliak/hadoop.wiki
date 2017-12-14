@@ -3,7 +3,7 @@
 * Existing Hadoop cluster  
 * Spark release  
 
-1. Download and extract the Spark distribution. Note it should be Spark binary archieve without embedded hadoop
+1. Download and extract the Spark distribution. Note it should be Spark binary archive without embedded hadoop
 ```bash
 cd ~
 wget http://apache.ip-connect.vn.ua/spark/spark-2.1.2/spark-2.1.2-bin-without-hadoop.tgz
@@ -23,9 +23,9 @@ hc=`hadoop classpath`; echo "export SPARK_DIST_CLASSPATH=$hc" >> /home/ubuntu/sp
 
 3. There are two deploy modes that can be used to launch Spark applications on YARN. In cluster mode, the Spark driver runs inside an application master process which is managed by YARN on the cluster, and the client can go away after initiating the application. In client mode, the driver runs in the client process, and the application master is only used for requesting resources from YARN. The following shows how you can run spark-shell in client mode:
 ```bash
-./bin/spark-shell --master yarn --deploy-mode client
+./bin/spark-shell
 ```
 
-4. Then you can follow the URL  http://node1:8088/cluster/apps to ensure tha application has been launched  
+4. Then you can follow the URL  http://node1:8088/cluster/apps to ensure that application has been launched  
 
-5. And http://node1:8088/proxy/application_.../executors/ YARN proxy to spark shell applicarion UI to see executors
+5. And http://node1:8088/proxy/application_.../executors/ YARN proxy to spark shell application UI to see executors
