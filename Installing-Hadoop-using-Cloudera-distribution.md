@@ -28,7 +28,7 @@ sudo apt-get install ntp -y
 sudo /etc/init.d/ntp stop && sudo ntpdate pool.ntp.org && sudo /etc/init.d/ntp start
 ```
 
-4. Download binary file for installation Cloudera distribution from next [page](http://archive-primary.cloudera.com/cm5/installer/latest/)
+4. Select binary file for installation Cloudera distribution from next [page](http://archive-primary.cloudera.com/cm5/installer/latest/)
 
 5. Download **latest** release
 ```bash
