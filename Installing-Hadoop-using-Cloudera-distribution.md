@@ -11,6 +11,10 @@
 ```bash
 cd /opt
 wget http://archive-primary.cloudera.com/cm5/installer/latest/cloudera-manager-installer.bin
-chmod +x http://archive-primary.cloudera.com/cm5/installer/latest/cloudera-manager-installer.bin
+chmod +x cloudera-manager-installer.bin
 ./cloudera-manager-installer.bin
 ```
+3. You will see next
+![](https://i.imgur.com/JJVSZW9.jpg)
+
+4. 
