@@ -1,1 +1,0 @@
-![](http://community.cloudera.com/html/assets/cloudera-logo.png)

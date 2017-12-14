@@ -1,0 +1,16 @@
+![](http://community.cloudera.com/html/assets/cloudera-logo.png)
+## Prerequisites ###
+* Three node
+* Disk space (min 40GB per node)
+* Ubuntu 16.04
+* Cloudera release
+
+1. Download binary file for installation Cloudera distribution from next [page](http://archive-primary.cloudera.com/cm5/installer/latest/)
+
+2. Download **latest** release
+```bash
+cd /opt
+wget http://archive-primary.cloudera.com/cm5/installer/latest/cloudera-manager-installer.bin
+chmod +x http://archive-primary.cloudera.com/cm5/installer/latest/cloudera-manager-installer.bin
+./cloudera-manager-installer.bin
+```
