@@ -3,7 +3,7 @@
 * Three node
 * Disk space (min 40GB per node)
 * Ubuntu 16.04
-* Cloudera release
+* Cloudera release (current 5.13.1)
 
 1. Download binary file for installation Cloudera distribution from next [page](http://archive-primary.cloudera.com/cm5/installer/latest/)
 
