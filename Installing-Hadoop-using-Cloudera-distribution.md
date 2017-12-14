@@ -43,7 +43,7 @@ chmod +x cloudera-manager-installer.bin
 7. After this, you need to accept two times license agreements and wait until installation Cloudera managment finished and asked you to visit web page on port 7180
 ![](https://i.imgur.com/dNEtMmi.jpg)
 
-7. Go to <host ip>:7180, default login and password admin/admin
+7. Go to **<host ip>:7180**, default login and password **admin/admin**
 ![](https://i.imgur.com/lh2GiC1.jpg)
 
 6. 
