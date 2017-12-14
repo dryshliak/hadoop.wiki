@@ -17,4 +17,5 @@ chmod +x cloudera-manager-installer.bin
 3. You will see next
 ![](https://i.imgur.com/JJVSZW9.jpg)
 
-4. 
+4. After this, you need to accept two times license agreements and wait until installation Cloudera managment finished and asked you to visit web page on port 7180
+![](https://i.imgur.com/dNEtMmi.jpg)
