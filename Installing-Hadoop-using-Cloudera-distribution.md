@@ -80,4 +80,4 @@ and it will be available for choice
 ![](https://i.imgur.com/J7NLr5A.jpg)
 
 
-![](https://i.imgur.com/J7NLr5A.jpg | width=100)
+<img src="https://camo.githubusercontent.com/..." data-canonical-src="https://i.imgur.com/J7NLr5A.jpg" width="200" height="400" />
