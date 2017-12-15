@@ -66,4 +66,4 @@ and it will be available for choice
 
 
 
-[[ http://www.sheawong.com/wp-content/uploads/2013/08/keephatin.gif | height = 100px ]]
+[[ http://www.sheawong.com/wp-content/uploads/2013/08/keephatin.gif | height = 500px ]]
