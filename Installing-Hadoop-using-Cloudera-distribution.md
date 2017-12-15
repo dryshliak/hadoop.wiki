@@ -70,5 +70,8 @@ and it will be available for choice
 13. Skip sing mode installation
 ![](https://i.imgur.com/ZKVzEKC.jpg)
 
-14. Choice appropriate type for connection to nodes
+14. Choice appropriate type of connection to nodes 
 ![](https://i.imgur.com/oAOQSZa.jpg)
+
+15. Process of installation Cloudera agents on nodes
+![](https://i.imgur.com/TKNU8PD.jpg)
