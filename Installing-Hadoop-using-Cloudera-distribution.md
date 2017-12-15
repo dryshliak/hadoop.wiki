@@ -31,51 +31,61 @@ sudo service ufw stop && sudo ufw disable
 sudo apt-get install ntp -y
 sudo /etc/init.d/ntp stop && sudo ntpdate pool.ntp.org && sudo /etc/init.d/ntp start
 ```
+4. Disable Transparent Huge Pages
+```bash
+sudo su
+echo never > /sys/kernel/mm/transparent_hugepage/enabled
+```
 
-4. Select binary file for installation Cloudera distribution from next [page](http://archive-primary.cloudera.com/cm5/installer/latest/)
+5. Setup Swappiness
+```bash
+sudo su
+echo 'vm.swappiness = 10' >> /etc/sysctl.conf
+```
 
-5. Download **latest** release
+6. Select binary file for installation Cloudera distribution from next [page](http://archive-primary.cloudera.com/cm5/installer/latest/)
+
+7. Download **latest** release
 ```bash
 cd /opt
 wget http://archive-primary.cloudera.com/cm5/installer/latest/cloudera-manager-installer.bin
 chmod +x cloudera-manager-installer.bin
 ./cloudera-manager-installer.bin
 ```
-6. You will see next
+8. You will see next
 ![](https://i.imgur.com/JJVSZW9.jpg)
 
-7. After this, you need to accept two times license agreements and wait until installation Cloudera managment finished and asked you to visit a web page on port 7180.  
+9. After this, you need to accept two times license agreements and wait until installation Cloudera managment finished and asked you to visit a web page on port 7180.  
 **Note:** To know how passes process of installation Cloudera manager please run: sudo tail -f /var/log/cloudera-manager-installer/*
 ![](https://i.imgur.com/dNEtMmi.jpg)
 
-8. Go to **hostname:7180**, default login and password **admin/admin**
+10. Go to **hostname:7180**, default login and password **admin/admin**
 ![](https://i.imgur.com/lh2GiC1.jpg)
 
-9. Choice appropriate license for your purpose (recommend Cloudera Enterprise)
+11. Choice appropriate license for your purpose (recommend Cloudera Enterprise)
 ![](https://i.imgur.com/9jfeZ4o.jpg)
 
-10. Enter all **FQDN** node name which you want to add to the cluster (instance with Cloudera manager also include)
+12. Enter all **FQDN** node name which you want to add to the cluster (instance with Cloudera manager also include)
 ![](https://i.imgur.com/TbIgqAj.jpg)
 
-11. By default, Cloudera manager takes the latest parcel
+13. By default, Cloudera manager takes the latest parcel
 ![](https://i.imgur.com/HDubp5D.jpg)
 **Note:** If want to install earlier version click "More Options" and add manually remote parser
 ![](https://i.imgur.com/1JIg8IA.jpg)
 and it will be available for choice
 ![](https://i.imgur.com/2wfA3FD.jpg)
 
-12. Select to install "Install Oracle Java SE Development Kit (JDK)"
+14. Select to install "Install Oracle Java SE Development Kit (JDK)"
 ![](https://i.imgur.com/DsHOqiW.jpg)
 
-13. Skip sing mode installation
+15. Skip sing mode installation
 ![](https://i.imgur.com/ZKVzEKC.jpg)
 
-14. Choice appropriate type of connection to nodes 
+16. Choice appropriate type of connection to nodes 
 ![](https://i.imgur.com/oAOQSZa.jpg)
 
-15. Process of installation Cloudera agents on nodes
+17. Process of installation Cloudera agents on nodes
 ![](https://i.imgur.com/TKNU8PD.jpg)
 
-16. Downloading and installing parcel on nodes
+18. Downloading and installing parcel on nodes
 ![](https://i.imgur.com/J7NLr5A.jpg)
-
