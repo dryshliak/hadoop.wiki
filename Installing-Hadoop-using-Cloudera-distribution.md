@@ -101,6 +101,4 @@ and it will be available for choice
 * Hive
 * Oozie
 * Impala
-![](https://i.imgur.com/gVCA8hd.jpg)
-
 ![](https://i.imgur.com/6XrjGSu.jpg)
