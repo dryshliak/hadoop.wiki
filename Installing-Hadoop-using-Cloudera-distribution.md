@@ -45,6 +45,7 @@ chmod +x cloudera-manager-installer.bin
 ![](https://i.imgur.com/JJVSZW9.jpg)
 
 7. After this, you need to accept two times license agreements and wait until installation Cloudera managment finished and asked you to visit web page on port 7180
+Note: To know how passes process of installation Cloudera manager please run: sudo tail -f /var/log/cloudera-manager-installer/*
 ![](https://i.imgur.com/dNEtMmi.jpg)
 
 8. Go to **hostname:7180**, default login and password **admin/admin**
@@ -53,5 +54,8 @@ chmod +x cloudera-manager-installer.bin
 9. Choice appropriate license for your purpose (recommend Cloudera Enterprise)
 ![](https://i.imgur.com/9jfeZ4o.jpg)
 
-10. Enter all **FQDN** node name which you want to see in cluster (instance with Cloudera manager also include)
+10. Enter all **FQDN** node name which you want to add to the cluster (instance with Cloudera manager also include)
 ![](https://i.imgur.com/TbIgqAj.jpg)
+
+11. By default, Cloudera manager takes the latest parcel but if want to install earlier version
+![](https://i.imgur.com/HDubp5D.jpg)
