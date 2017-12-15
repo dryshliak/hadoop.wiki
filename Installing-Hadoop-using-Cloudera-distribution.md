@@ -90,5 +90,17 @@ and it will be available for choice
 18. Downloading and installing parcel on nodes
 ![](https://i.imgur.com/J7NLr5A.jpg)
 
-19. Choice services
+19. Inspect hosts
+![](https://i.imgur.com/xawrEsz.jpg)
+
+20. Choice **Custome service** and select next items:
+* HDFS
+* YARN
+* ZooKeeper
+* Spark
+* Hive
+* Oozie
+* Impala
+![](https://i.imgur.com/gVCA8hd.jpg)
+
 ![](https://i.imgur.com/6XrjGSu.jpg)
