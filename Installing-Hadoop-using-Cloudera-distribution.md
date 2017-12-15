@@ -66,4 +66,4 @@ and it will be available for choice
 
 
 
-.right[![Right-aligned image](https://images-na.ssl-images-amazon.com/images/G/01/img15/pet-products/small-tiles/23695_pets_vertical_store_dogs_small_tile_8._CB312176604_.jpg)]
+![Alt Text](http://www.sheawong.com/wp-content/uploads/2013/08/keephatin.gif)
