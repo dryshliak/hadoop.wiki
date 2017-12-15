@@ -75,3 +75,6 @@ and it will be available for choice
 
 15. Process of installation Cloudera agents on nodes
 ![](https://i.imgur.com/TKNU8PD.jpg)
+
+16. Downloading and installing parcel on nodes
+![](https://i.imgur.com/J7NLr5A.jpg)
