@@ -13,7 +13,7 @@
 * Ssh server and client
 * Configuring SSH access.
 * Enable NTP
-* Check DNS
+* FQDN names
 * Disable IPTables
 
 1. Before starting of installing any applications or software, please  makes sure your list of packages from all repositories and PPA’s is up to date or if not update them by using this command:
