@@ -78,3 +78,5 @@ and it will be available for choice
 
 16. Downloading and installing parcel on nodes
 ![](https://i.imgur.com/J7NLr5A.jpg)
+
+[ ![](https://i.imgur.com/J7NLr5A.jpg) ]
