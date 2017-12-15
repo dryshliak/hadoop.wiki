@@ -66,4 +66,4 @@ and it will be available for choice
 
 
 
-![Alt Text](http://www.sheawong.com/wp-content/uploads/2013/08/keephatin.gif)
+![Alt Text](https://i.imgur.com/2wfA3FD.jpg)
