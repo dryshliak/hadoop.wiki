@@ -63,3 +63,6 @@ chmod +x cloudera-manager-installer.bin
 ![](https://i.imgur.com/1JIg8IA.jpg)
 and it will be available for choice
 ![](https://i.imgur.com/2wfA3FD.jpg)
+
+
+.right[![Right-aligned image](https://images-na.ssl-images-amazon.com/images/G/01/img15/pet-products/small-tiles/23695_pets_vertical_store_dogs_small_tile_8._CB312176604_.jpg)]
