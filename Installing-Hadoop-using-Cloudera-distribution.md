@@ -80,4 +80,4 @@ and it will be available for choice
 ![](https://i.imgur.com/J7NLr5A.jpg)
 
 
-<img width="600" alt="portfolio_view" src="https://i.imgur.com/J7NLr5A.jpg">
+div style="width:50%">![Chilling](https://i.imgur.com/J7NLr5A.jpg)</div>
