@@ -1,11 +1,5 @@
-![](http://community.cloudera.com/html/assets/cloudera-logo.png)  
-<p align="center">
-  <b>Some Links:</b><br>
-  <a href="#">Link 1</a> |
-  <a href="#">Link 2</a> |
-  <a href="#">Link 3</a>
-  <br><br>
-  <img src="http://s.4cdn.org/image/title/105.gif">
+ <p align="center">
+  <img src="![](http://community.cloudera.com/html/assets/cloudera-logo.png) ">
 </p>
 This tutorial feature how to install a Hadoop Multi-Node Cluster using automated installation of Cloudera Manager and CDH through an installation wizard.
 ## Prerequisites ###
