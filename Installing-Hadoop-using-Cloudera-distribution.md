@@ -64,6 +64,11 @@ chmod +x cloudera-manager-installer.bin
 and it will be available for choice
 ![](https://i.imgur.com/2wfA3FD.jpg)
 
+12. Select to install "Install Oracle Java SE Development Kit (JDK)"
+![](https://i.imgur.com/DsHOqiW.jpg)
 
+13. Skip sing mode installation
+![](https://i.imgur.com/ZKVzEKC.jpg)
 
-[[ http://www.sheawong.com/wp-content/uploads/2013/08/keephatin.gif | height = 500px ]]
+14. Choice appropriate type for connection to nodes
+![](https://i.imgur.com/oAOQSZa.jpg)
