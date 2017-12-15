@@ -9,8 +9,8 @@
 * Disk space (min 40GB per node)
 * Ubuntu 16.04
 * Cloudera release (current 5.13.1)
-* sudo or root access on all computer in cluster
-* ssh server and client
+* Sudo or root access on all computer in cluster
+* Ssh server and client
 * Configuring SSH access.
 * Enable NTP
 * Check DNS
