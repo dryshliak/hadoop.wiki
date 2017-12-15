@@ -89,3 +89,6 @@ and it will be available for choice
 
 18. Downloading and installing parcel on nodes
 ![](https://i.imgur.com/J7NLr5A.jpg)
+
+19. Choice services
+![](https://i.imgur.com/6XrjGSu.jpg)
