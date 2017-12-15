@@ -102,3 +102,12 @@ and it will be available for choice
 * Oozie
 * Impala
 ![](https://i.imgur.com/6XrjGSu.jpg)
+
+21. Distribute service between hosts and divide the roles evenly
+
+22. Database setup, Cloudera manager takes care of you, you just need to click **Test connection->Continue**
+![](https://i.imgur.com/nyy2QPy.jpg)
+
+23. Finish setup cluster
+![](https://i.imgur.com/K4O3plM.jpg)
+
