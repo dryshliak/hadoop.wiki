@@ -84,8 +84,9 @@ mv hadoop-2.6.5 hadoop
 ```
 3. Setup Hadoop Environment on Master and Slave Nodes
 ```bash
-su - -c "echo 'HADOOP_HOME="/home/ubuntu/hadoop"' >> /etc/environment"
-su - -c "echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/environment"
+sudo su
+echo HADOOP_HOME="/home/ubuntu/hadoop" >> /etc/environment
+echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/environment
 ```
 
 4. Update Configuration Files  
@@ -136,8 +137,12 @@ vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
 
 Create **NameNode** folder on master and on each node DataNode directories
 ```bash
-mkdir -p /dfs/nn && mkdir -p /dfs/dn && mkdir -p /dfs/tmp
-chown -R ubuntu:ubuntu /dfs/nn && chown -R ubuntu:ubuntu /dfs/dn && chown -R ubuntu:ubuntu /dfs/tmp
+mkdir -p /dfs/nn
+mkdir -p /dfs/dn
+mkdir -p /dfs/tmp
+chown -R ubuntu:ubuntu /dfs/nn
+chown -R ubuntu:ubuntu /dfs/dn
+chown -R ubuntu:ubuntu /dfs/tmp
 vi /home/ubuntu/hadoop/etc/hadoop/hdfs-site.xml
 ```
 ```xml
