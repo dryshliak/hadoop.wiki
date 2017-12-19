@@ -251,7 +251,6 @@ jps
 /home/ubuntu/hadoop/sbin/mr-jobhistory-daemon.sh --config $HADOOP_CONF_DIR start historyserver
 ```
 To validate the success, run jps command again on master nodes, and slave node.The output of this command should list **NodeManager**, **ResourceManager** on master node, and **NodeManager**, on all slave nodes.  If you don’t see the expected output, review the log files listed in Troubleshooting section.  
-![](https://i.imgur.com/DZOVAnH.jpg)  
 ![](https://i.imgur.com/WmrNksU.jpg)
 
 2. If you need stop YARN services:  
