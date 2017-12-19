@@ -107,6 +107,11 @@ vi ~/hive/conf/hive-site.xml
     <value>password</value>
     <description>password to use against metastore database</description>
   </property>
+  <property>
+   <name>hive.exec.local.scratchdir</name>
+   <value>/tmp/hive_temp</value>
+   <description>Local scratch space for Hive jobs</description>
+  </property>
 ```
 
 11. Create Hive database directore on HDFS
