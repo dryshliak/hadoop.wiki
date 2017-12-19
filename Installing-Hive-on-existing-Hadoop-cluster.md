@@ -15,11 +15,13 @@ mv apache-hive-2.3.2-bin hive
 ```
 3. Setup Hive Environment  
 ```bash
-su - -c "echo 'HIVE_HOME="/home/ubuntu/hive"' >> /etc/environment"
-su - -c "echo 'HIVE_CONF_DIR="/home/ubuntu/hive/conf"' >> /etc/environment"
-echo 'export PATH=/home/ubuntu/hive/bin:$PATH' >> ~/.bashrc
-echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hadoop/lib/*:.' >> ~/.bashrc
-echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hive/lib/*:.' >> ~/.bashrc
+#run 
+sudo su
+echo 'HIVE_HOME=/home/ubuntu/hive' >> /etc/environment
+echo 'HIVE_CONF_DIR=/home/ubuntu/hive/conf' >> /etc/environment
+echo 'export PATH=/home/ubuntu/hive/bin:$PATH' >> /etc/bash.bashrc
+echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hadoop/lib/*:.' >> /etc/bash.bashrc
+echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hive/lib/*:.' >> /etc/bash.bashrc
 ```
 
 4. To check environment variable please relogin and try below
