@@ -107,6 +107,11 @@ vi ~/hive/conf/hive-site.xml
     <value>password</value>
     <description>password to use against metastore database</description>
   </property>
+  <property>
+    <name>hive.exec.scratchdir</name>
+    <value>/tmp/hive_tmp</value>
+    <description>HDFS root scratch dir for Hive jobs which gets created with write all (733) permission</description>
+  </property>
 ```
 
 11. Create Hive database directore on HDFS
