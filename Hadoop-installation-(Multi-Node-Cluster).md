@@ -85,7 +85,8 @@ mv hadoop-2.6.5 hadoop
 3. Setup Hadoop Environment on Master and Slave Nodes
 ```bash
 sudo su
-echo 'export HADOOP_HOME=/home/ubuntu/hadoop' >> /etc/bash.bashrc
+echo 'HADOOP_HOME=/home/ubuntu/hadoop' >> /etc/environment
+echo 'HADOOP_CONF_DIR=/home/ubuntu/hadoop/etc/hadoop' >> /etc/environment
 echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/bash.bashrc
 ```
 
@@ -120,6 +121,14 @@ vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
   <name>mapreduce.jobtracker.address</name>
    <value>node1:54311</value>
    <description>The host and port that the MapReduce job tracker runs</description>
+ </property>
+ <property>
+   <name>mapreduce.jobhistory.address</name>
+   <value>node1:10020</value>
+ </property>
+ <property>
+   <name>mapreduce.jobhistory.webapp.address</name>
+   <value>node1:19888</value>
  </property>
  <property>
   <name>mapreduce.framework.name</name>
@@ -239,6 +248,7 @@ jps
 1. Run the following command to start the Yarn MapReduce framework.
 ```bash
 /home/ubuntu/hadoop/sbin/start-yarn.sh
+/home/ubuntu/hadoop/sbin/mr-jobhistory-daemon.sh --config $HADOOP_CONF_DIR start historyserver
 ```
 To validate the success, run jps command again on master nodes, and slave node.The output of this command should list **NodeManager**, **ResourceManager** on master node, and **NodeManager**, on all slave nodes.  If you don’t see the expected output, review the log files listed in Troubleshooting section.  
 ![](https://i.imgur.com/DZOVAnH.jpg)  
@@ -246,6 +256,7 @@ To validate the success, run jps command again on master nodes, and slave node.T
 2. If you need stop YARN services:  
 ```bash
 /home/ubuntu/hadoop/sbin/stop-yarn.sh
+/home/ubuntu/hadoop/sbin/mr-jobhistory-daemon.sh --config $HADOOP_CONF_DIR stop historyserver
 ```
 
 ## Monitor Hadoop ResourseManage and Hadoop NameNode via web ##  
