@@ -207,6 +207,14 @@ vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
   <name>yarn.resourcemanager.admin.address</name>
   <value>node1:8033</value>
 </property>
+<property>
+  <name>yarn.log-aggregation-enable</name>
+  <value>true</value>
+</property>
+<property>
+  <name>yarn.log-aggregation.retain-seconds</name>
+  <value>2764800</value>
+</property>
 </configuration>
 ```  
 
