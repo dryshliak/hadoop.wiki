@@ -85,8 +85,8 @@ mv hadoop-2.6.5 hadoop
 3. Setup Hadoop Environment on Master and Slave Nodes
 ```bash
 sudo su
-echo HADOOP_HOME="/home/ubuntu/hadoop" >> /etc/environment
-echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/environment
+echo 'export HADOOP_HOME=/home/dryshliak/hadoop' >> /etc/bash.bashrc
+echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/bash.bashrc
 ```
 
 4. Update Configuration Files  
