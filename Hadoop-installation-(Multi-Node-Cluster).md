@@ -145,7 +145,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
 </configuration>
 ```  
 
-7. Add/update mapred-site.xml on Slaves nodes with following options.  
+7. Add/update mapred-site.xml on **Slave** nodes with following options.  
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
 ```
