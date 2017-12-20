@@ -124,23 +124,23 @@ vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
 ```
 ```xml
 <configuration>
- <property>
+<property>
   <name>mapreduce.jobtracker.address</name>
-   <value>node1:54311</value>
-   <description>The host and port that the MapReduce job tracker runs</description>
- </property>
- <property>
-   <name>mapreduce.jobhistory.address</name>
-   <value>node1:10020</value>
- </property>
- <property>
-   <name>mapreduce.jobhistory.webapp.address</name>
-   <value>node1:19888</value>
- </property>
- <property>
+  <value>node1:54311</value>
+  <description>The host and port that the MapReduce job tracker runs</description>
+</property>
+<property>
+  <name>mapreduce.jobhistory.webapp.address</name>
+  <value>node1:19888</value>
+</property>
+<property>
+  <name>mapreduce.jobhistory.webapp.https.address</name>
+  <value>node1:19890</value>
+</property>
+<property>
   <name>mapreduce.framework.name</name>
-   <value>yarn</value>
- <description>The framework for running mapreduce jobs</description>
+  <value>yarn</value>
+  <description>The framework for running mapreduce jobs</description>
 </property>
 </configuration>
 ```  
