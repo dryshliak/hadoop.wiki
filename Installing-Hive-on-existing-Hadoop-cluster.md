@@ -22,6 +22,7 @@ echo 'HIVE_CONF_DIR=/home/ubuntu/hive/conf' >> /etc/environment
 echo 'export PATH=/home/ubuntu/hive/bin:$PATH' >> /etc/bash.bashrc
 echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hadoop/lib/*:.' >> /etc/bash.bashrc
 echo 'export CLASSPATH=$CLASSPATH:/home/ubuntu/hive/lib/*:.' >> /etc/bash.bashrc
+exit
 ```
 
 4. To check environment variable please relogin and try below
