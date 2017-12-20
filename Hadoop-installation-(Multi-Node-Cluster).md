@@ -184,7 +184,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/hdfs-site.xml
 </configuration>
 ```  
 
-8. Add yarn-site.xml on Master and Slave Nodes.  This file is required for a Node to work as a Yarn Node.  Master and slave nodes should all be using the same value for the following properties,  and should be pointing to master node only.  
+8. Add yarn-site.xml on Master node
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
 ```
@@ -225,7 +225,49 @@ vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
 </configuration>
 ```  
 
-9. Add slaves file on Master node only. Add just name or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
+9. Add yarn-site.xml on Slave nodes
+```xml
+<configuration>
+<property>
+ <name>yarn.nodemanager.aux-services</name>
+ <value>mapreduce_shuffle</value>
+</property>
+<property>
+ <name>yarn.resourcemanager.scheduler.address</name>
+ <value>node1:8030</value>
+</property>.
+<property>
+ <name>yarn.resourcemanager.address</name>
+ <value>node1:8032</value>
+</property>
+<property>
+  <name>yarn.resourcemanager.webapp.address</name>
+  <value>node1:8088</value>
+</property>
+<property>
+  <name>yarn.resourcemanager.resource-tracker.address</name>
+  <value>node1:8031</value>
+</property>
+<property>	
+  <name>yarn.resourcemanager.admin.address</name>
+  <value>node1:8033</value>
+</property>
+<property>
+  <name>yarn.log.server.url</name>
+  <value>http://node1:19888/jobhistory/logs/</value>
+</property>
+<property>
+  <name>yarn.log-aggregation-enable</name>
+  <value>true</value>
+</property>
+<property>
+  <name>yarn.log-aggregation.retain-seconds</name>
+  <value>2764800</value>
+</property>
+</configuration>
+```
+
+10. Add slaves file on Master node only. Add just name or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/slaves
 node1
@@ -233,7 +275,7 @@ node2
 node3
 ```
 
-10. Format the Namenode
+11. Format the Namenode
 Before starting the cluster, we need to format the Namenode. Use the following command only on master node:  
 ```bash
 hdfs namenode -format
