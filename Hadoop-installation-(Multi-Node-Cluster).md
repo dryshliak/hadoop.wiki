@@ -88,9 +88,16 @@ sudo su
 echo 'HADOOP_HOME=/home/ubuntu/hadoop' >> /etc/environment
 echo 'HADOOP_CONF_DIR=/home/ubuntu/hadoop/etc/hadoop' >> /etc/environment
 echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> /etc/bash.bashrc
+exit
 ```
 
-4. Update Configuration Files  
+4. To check environment variable please relogin and try below
+```bash
+echo $HADOOP_HOME
+echo $HADOOP_CONF_DIR
+```
+
+5. Update Configuration Files  
 Add/update core-site.xml on Master and Slave nodes with following options.  Master and slave nodes should all be using the same value for this property fs.defaultFS,  and should be pointing to master node only.
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml
@@ -111,7 +118,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml
 </configuration>
 ```  
 
-5. Add/update mapred-site.xml on Master node only with following options.  
+6. Add/update mapred-site.xml on Master node only with following options.  
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
 ```
@@ -138,7 +145,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
 </configuration>
 ```  
 
-6. Add/update hdfs-site.xml on Master and Slave Nodes. We will be adding following three entries to the file.  
+7. Add/update hdfs-site.xml on Master and Slave Nodes. We will be adding following three entries to the file.  
 
 **dfs.replication** – Here I am using a replication factor of 2. That means for every file stored in HDFS, there will be one redundant replication of that file on some other node in the cluster.  
 **dfs.namenode.name.dir** – This directory is used by Namenode to store its metadata file.  Here i manually created this directory /hadoop-data/hadoopuser/hdfs/namenode on master and slave node, and use the directory location for this configuration.  
@@ -177,7 +184,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/hdfs-site.xml
 </configuration>
 ```  
 
-7. Add yarn-site.xml on Master and Slave Nodes.  This file is required for a Node to work as a Yarn Node.  Master and slave nodes should all be using the same value for the following properties,  and should be pointing to master node only.  
+8. Add yarn-site.xml on Master and Slave Nodes.  This file is required for a Node to work as a Yarn Node.  Master and slave nodes should all be using the same value for the following properties,  and should be pointing to master node only.  
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
 ```
@@ -218,7 +225,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
 </configuration>
 ```  
 
-8. Add slaves file on Master node only. Add just name or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
+9. Add slaves file on Master node only. Add just name or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/slaves
 node1
@@ -226,7 +233,7 @@ node2
 node3
 ```
 
-9. Format the Namenode
+10. Format the Namenode
 Before starting the cluster, we need to format the Namenode. Use the following command only on master node:  
 ```bash
 hdfs namenode -format
