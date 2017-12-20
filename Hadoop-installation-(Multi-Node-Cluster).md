@@ -118,7 +118,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/core-site.xml
 </configuration>
 ```  
 
-6. Add/update mapred-site.xml on Master node only with following options.  
+6. Add/update mapred-site.xml on **Master** node with following options.  
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
 ```
@@ -145,7 +145,34 @@ vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
 </configuration>
 ```  
 
-7. Add/update hdfs-site.xml on Master and Slave Nodes. We will be adding following three entries to the file.  
+7. Add/update mapred-site.xml on Slaves nodes with following options.  
+```bash
+vi /home/ubuntu/hadoop/etc/hadoop/mapred-site.xml
+```
+```xml
+<configuration>
+<property>
+  <name>mapreduce.jobtracker.address</name>
+  <value>node1:54311</value>
+  <description>The host and port that the MapReduce job tracker runs</description>
+</property>
+<property>
+  <name>mapreduce.framework.name</name>
+  <value>yarn</value>
+  <description>The framework for running mapreduce jobs</description>
+</property>
+<property>
+  <name>mapreduce.jobhistory.webapp.address</name>
+  <value>node1:19888</value>
+</property>
+<property>
+  <name>mapreduce.jobhistory.webapp.https.address</name>
+  <value>node1:19890</value>
+</property>
+</configuration>
+```
+
+8. Add/update hdfs-site.xml on Master and Slave Nodes. We will be adding following three entries to the file.  
 
 **dfs.replication** – Here I am using a replication factor of 2. That means for every file stored in HDFS, there will be one redundant replication of that file on some other node in the cluster.  
 **dfs.namenode.name.dir** – This directory is used by Namenode to store its metadata file.  Here i manually created this directory /hadoop-data/hadoopuser/hdfs/namenode on master and slave node, and use the directory location for this configuration.  
@@ -184,7 +211,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/hdfs-site.xml
 </configuration>
 ```  
 
-8. Add yarn-site.xml on Master node
+9. Add yarn-site.xml on Master node
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
 ```
@@ -225,7 +252,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
 </configuration>
 ```  
 
-9. Add yarn-site.xml on Slave nodes
+10. Add yarn-site.xml on Slave nodes
 ```xml
 <configuration>
 <property>
@@ -267,7 +294,7 @@ vi /home/ubuntu/hadoop/etc/hadoop/yarn-site.xml
 </configuration>
 ```
 
-10. Add slaves file on Master node only. Add just name or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
+11. Add slaves file on Master node only. Add just name or ip addresses of master and all slave node.  If file has an entry for localhost, you can remove that.  This file is just helper file that are used by hadoop scripts to start appropriate services on master and slave nodes.
 ```bash
 vi /home/ubuntu/hadoop/etc/hadoop/slaves
 node1
@@ -275,7 +302,7 @@ node2
 node3
 ```
 
-11. Format the Namenode
+12. Format the Namenode
 Before starting the cluster, we need to format the Namenode. Use the following command only on master node:  
 ```bash
 hdfs namenode -format
