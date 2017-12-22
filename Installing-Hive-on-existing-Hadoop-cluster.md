@@ -1,5 +1,5 @@
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Apache_Hive_logo.svg/200px-Apache_Hive_logo.svg.png)
-## Prerequisites ###
+## Requirements ###
 * Existing Hadoop cluster
 * Hive release
 * MySQL
@@ -132,3 +132,25 @@ hdfs dfs -chmod g+w /tmp
 hive
 hive>show tables;
 ```
+
+13. Run Metastore and Hive as daemons
+```bash
+mkdir $HIVE_HOME/logs
+hive --service metastore --hiveconf hive.log.dir=$HIVE_HOME/logs --hiveconf hive.log.file=metastore.log >/dev/null 2>&1 &
+hive --service hiveserver2 --hiveconf hive.log.dir=$HIVE_HOME/logs --hiveconf hive.log.file=hs2.log >/dev/null 2>&1 &
+```
+
+14. Connect to Hive through Beeline
+```bash
+beeline -u jdbc:hive2://localhost:10000/default -n hive
+```
+
+15. In beeline terminal type
+```bash
+0: jdbc:hive2://localhost:10000/default> show tables;
+```
+![](https://i.imgur.com/Jg9JOe0.jpg)
+
+16. Web UI for HiveServer2
+
+
