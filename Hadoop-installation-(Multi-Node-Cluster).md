@@ -37,7 +37,7 @@ sudo apt-get update && sudo apt-get dist-upgrade -y
 
 8. Install Oracle Java JDK 1.8
 ```bash
-sudo add-apt-repository ppa:webupd8team/java
+sudo add-apt-repository ppa:webupd8team/java -y
 sudo apt-get update
 sudo apt-get -y install oracle-java8-installer
 ```
