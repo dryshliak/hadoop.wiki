@@ -152,5 +152,10 @@ beeline -u jdbc:hive2://localhost:10000/default -n hive
 ![](https://i.imgur.com/Jg9JOe0.jpg)
 
 16. Web UI for HiveServer2
+A Web User Interface (UI) provides configuration, logging, metrics and active session information. The Web UI is available at port 10002 (127.0.0.1:10002) by default.  
+![](https://cwiki.apache.org/confluence/display/Hive/Setting+up+HiveServer2?preview=/30758712/61336258/hs2-webui.png)
 
+## Resources ##
+https://cwiki.apache.org/confluence/display/Hive/Setting+up+HiveServer2
+https://cwiki.apache.org/confluence/display/Hive/HiveServer2+Clients#HiveServer2Clients-Beeline–CommandLineShell
 
