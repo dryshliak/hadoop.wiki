@@ -355,4 +355,4 @@ If you wish to track Hadoop MapReduce and HDFS, you can look at Hadoop web view 
 ![](https://i.imgur.com/Ee4a35v.jpg)  
 
 ## Troubleshooting the cluster: ##
-By default, all logs for Hadoop gets stored in $HADOOP_HOME/logs. For any issue regarding installation, these logs will help to troubleshoot the cluster.
+By default, all logs for Hadoop gets stored in **$HADOOP_HOME/logs**. For any issue regarding installation, these logs will help to troubleshoot the cluster.
