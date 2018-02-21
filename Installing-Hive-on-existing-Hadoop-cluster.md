@@ -107,7 +107,7 @@ vi ~/hive/conf/hive-site.xml
   </property>
   <property>
     <name>javax.jdo.option.ConnectionPassword</name>
-    <value>password</value>
+    <value><password></value>
     <description>password to use against metastore database</description>
   </property>
   <property>
