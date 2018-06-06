@@ -9,9 +9,9 @@
 2. Release you can download from Apache site http://www.apache.org/dyn/closer.cgi/hive/
 ```bash
 cd /home/ubuntu
-wget http://apache.ip-connect.vn.ua/hive/hive-2.3.2/apache-hive-2.3.2-bin.tar.gz
-tar xvzf apache-hive-2.3.2-bin.tar.gz
-mv apache-hive-2.3.2-bin hive
+wget http://apache.ip-connect.vn.ua/hive/hive-2.3.3/apache-hive-2.3.3-bin.tar.gz
+tar xvzf apache-hive-2.3.3-bin.tar.gz
+mv apache-hive-2.3.3-bin hive
 ```
 3. Setup Hive Environment  
 ```bash
