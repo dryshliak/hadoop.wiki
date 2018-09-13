@@ -74,13 +74,13 @@ ssh node3
 ```
 
 ## Installing Hadoop ##  
-1. Next step we'll visit the Apache Hadoop Releases [page](http://hadoop.apache.org/releases.html) to find the most recent stable release. Follow the binary for the current release:
+1. Next step we'll visit the Apache Hadoop Releases [page](https://archive.apache.org/dist/hadoop/common) to find the most recent stable release. Follow the binary for the current release:
 ![](https://i.imgur.com/aPcHJel.jpg)  
 
 2. Download vesion 2.6.5 and Install Hadoop binaries on Master and Slave nodes
 ```bash
 cd /home/ubuntu
-wget http://apache.ip-connect.vn.ua/hadoop/common/hadoop-2.6.5/hadoop-2.6.5.tar.gz
+wget https://archive.apache.org/dist/hadoop/common/hadoop-2.6.5/hadoop-2.6.5.tar.gz
 tar xvf hadoop-2.6.5.tar.gz
 mv hadoop-2.6.5 hadoop
 ```
