@@ -59,7 +59,7 @@ sudo vi /etc/environment
 ```
 
 10. After that create two more VM's (slaves) from existing (master) using VirtualBox clone
-<img src="https://i.imgur.com/QDlllQV.jpgg" width="425"/> <img src="https://i.imgur.com/CDlTj6A.jpg" width="125"/> 
+<img src="https://i.imgur.com/QDlllQV.jpgg" width="325"/> <img src="https://i.imgur.com/CDlTj6A.jpg" width="325"/> 
 
 
 11. On the first node will be to generate a ssh key for password-less login between master and slave nodes  
