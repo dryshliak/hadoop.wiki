@@ -58,7 +58,10 @@ Copy Java path (for example **JAVA_HOME="/usr/lib/jvm/java-8-oracle"**) into:
 sudo vi /etc/environment
 ```
 
-10. On the first node will be to generate a ssh key for password-less login between master and slave nodes  
+10. After that create two more VM's from existing using VirtualBox functional
+![](https://i.imgur.com/QDlllQV.jpg)
+
+11. On the first node will be to generate a ssh key for password-less login between master and slave nodes  
 ```bash
 #Generate a ssh key for **ubuntu** user
 ssh-keygen -t rsa -P ""
