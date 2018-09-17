@@ -14,8 +14,8 @@ https://www.virtualbox.org/wiki/Downloads
 http://releases.ubuntu.com/14.04/ubuntu-14.04.5-server-amd64.iso  
 http://releases.ubuntu.com/16.04/ubuntu-16.04.3-server-amd64.iso
 
-3. During instance setup add second adapter “Host-only Adapter” in Network
-You can face with recognition second adapter to resolve this please read this [article](https://askubuntu.com/questions/778392/install-second-network-interface-on-virtualized-ubuntu-server)
+3. During instance preparing add second adapter “Host-only Adapter” in the Network setting.
+You can face with recognition second adapter, to resolve this please read this [article](https://askubuntu.com/questions/778392/install-second-network-interface-on-virtualized-ubuntu-server)
 
 ![](https://i.imgur.com/yi80UB9.jpg)
 
