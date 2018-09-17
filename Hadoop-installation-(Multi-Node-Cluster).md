@@ -19,7 +19,7 @@ You can face with recognition second adapter, to resolve this please read this [
 
 ![](https://i.imgur.com/yi80UB9.jpg)
 
-4. During installation choose OpenSSH server” to have ssh access to instances
+4. Choose OpenSSH server” to have ssh access to instances
 
 ![](https://i.imgur.com/Hw0IrTF.jpg)
 
