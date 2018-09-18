@@ -142,6 +142,19 @@ hive --service metastore --hiveconf hive.log.dir=$HIVE_HOME/logs --hiveconf hive
 hive --service hiveserver2 --hiveconf hive.log.dir=$HIVE_HOME/logs --hiveconf hive.log.file=hs2.log >/dev/null 2>&1 &
 ```
 
+14. On node where you are running hive service add below property in core-site.xml  
+$user_name - specify the username to have access to hive beeline command line  
+```xml
+<property>
+     <name>hadoop.proxyuser.$user_name.hosts</name>
+     <value>*</value>
+</property>
+<property>
+     <name>hadoop.proxyuser.$user_name.groups</name>
+     <value>*</value>
+</property>
+```
+
 14. Connect to Hive through Beeline
 ```bash
 beeline -u jdbc:hive2://localhost:10000/default -n hive
