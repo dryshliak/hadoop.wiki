@@ -4,7 +4,7 @@
 * Hive release
 * MySQL
 
-1. Choice node where installed less hadoop services
+1. Please choice node where installed fewer hadoop services
   
 2. Release you can download from Apache site http://www.apache.org/dyn/closer.cgi/hive/
 ```bash
@@ -74,6 +74,7 @@ mysql> flush privileges;
 
 10. Add/update below lines in hive-default.xml file. Please note that these properties may already exist in that case you should delete those properties and add this one. Or else you may get an error.  
 **Very important: Don't forget to change the password for hive user for accessing to MySql database in "javax.jdo.option.ConnectionPassword" property**
+<font color="red">Status: **Not yet implemented**</font>
 ```bash
 cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
 vi ~/hive/conf/hive-site.xml
