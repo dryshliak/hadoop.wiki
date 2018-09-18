@@ -74,7 +74,8 @@ mysql> flush privileges;
 
 10. Add/update below lines in hive-default.xml file. Please note that these properties may already exist in that case you should delete those properties and add this one. Or else you may get an error.  
 **Very important: Don't forget to change the password for hive user for accessing to MySql database in "javax.jdo.option.ConnectionPassword" property**  
-[$FF00FF]One [$00FF0F]Two [$808080]Three[] Four
+### GitLab Orange Heading
+{: .gitlab-orange}
 ```bash
 cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
 vi ~/hive/conf/hive-site.xml
