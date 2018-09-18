@@ -67,12 +67,13 @@ mysql -u root -p<password>
 mysql> CREATE DATABASE metastore;
 mysql> USE metastore;
 mysql> SOURCE /home/ubuntu/hive/scripts/metastore/upgrade/mysql/hive-schema-2.3.0.mysql.sql
-mysql> CREATE USER 'hive'@localhost IDENTIFIED BY '<hive password>';
+mysql> CREATE USER 'hive'@localhost IDENTIFIED BY '<hive password>'
 mysql> GRANT all on *.* to 'hive'@localhost;
 mysql> flush privileges;
 ```
 
 10. Add/update below lines in hive-default.xml file. Please note that these properties may already exist in that case you should delete those properties and add this one. Or else you may get error.
+Argent: "dont't forget to change "
 ```bash
 cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
 vi ~/hive/conf/hive-site.xml
@@ -107,7 +108,7 @@ vi ~/hive/conf/hive-site.xml
   </property>
   <property>
     <name>javax.jdo.option.ConnectionPassword</name>
-    <value><password></value>
+    <value><password for hive user to MySQL server></value>
     <description>password to use against metastore database</description>
   </property>
   <property>
