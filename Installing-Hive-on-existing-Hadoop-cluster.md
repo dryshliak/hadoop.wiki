@@ -147,7 +147,7 @@ beeline -u jdbc:hive2://localhost:10000/default -n hive
 
 15. In beeline terminal type
 ```bash
-0: jdbc:hive2://localhost:10000/default> show tables;
+!connect jdbc:hive2://localhost:10000/default> show tables;
 ```
 ![](https://i.imgur.com/Jg9JOe0.jpg)
 
