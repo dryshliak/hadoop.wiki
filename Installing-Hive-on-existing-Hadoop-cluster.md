@@ -143,7 +143,7 @@ hive --service hiveserver2 --hiveconf hive.log.dir=$HIVE_HOME/logs --hiveconf hi
 ```
 
 14. On node where you are running hive service add below property in core-site.xml  
-$user_name - specify the username to have access to hive beeline command line  
+**$user_name** - specify the username to have access to hive beeline command line  
 ```xml
 <property>
      <name>hadoop.proxyuser.$user_name.hosts</name>
