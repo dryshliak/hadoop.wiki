@@ -155,19 +155,19 @@ hive --service hiveserver2 --hiveconf hive.log.dir=$HIVE_HOME/logs --hiveconf hi
 </property>
 ```
 
-14. Connect to Hive through Beeline
+15. Connect to Hive through Beeline
 ```bash
 beeline -u jdbc:hive2://localhost:10000/default -n hive
 ```
 
-15. In beeline terminal type
+16. In beeline terminal type
 ```bash
 0: jdbc:hive2://localhost:10000/default>
 0: jdbc:hive2://localhost:10000/default> show tables;
 ```
 ![](https://i.imgur.com/Jg9JOe0.jpg)
 
-16. Web UI for HiveServer2
+17. Web UI for HiveServer2
 A Web User Interface (UI) provides configuration, logging, metrics and active session information. The Web UI is available at port 10002 (127.0.0.1:10002) by default.  
 ![](https://cwiki.apache.org/confluence/download/attachments/30758712/hs2-webui.png?version=1&modificationDate=1452895731000&api=v2)
 
