@@ -73,7 +73,7 @@ mysql> flush privileges;
 ```
 
 10. Add/update below lines in hive-default.xml file. Please note that these properties may already exist in that case you should delete those properties and add this one. Or else you may get an error.  
-**Very important: Don't forget to change the password for hive user for accessing to MySql database in "javax.jdo.option.ConnectionPassword" property**  
+**Very important: Don't forget to replace symbols *** at "javax.jdo.option.ConnectionPassword" property to the appropriate password for hive user**  
 
 ```bash
 cp ~/hive/conf/hive-default.xml.template ~/hive/conf/hive-site.xml
@@ -109,7 +109,7 @@ vi ~/hive/conf/hive-site.xml
   </property>
   <property>
     <name>javax.jdo.option.ConnectionPassword</name>
-    <value></value>
+    <value>***</value>
     <description>password to use against metastore database</description>
   </property>
   <property>
