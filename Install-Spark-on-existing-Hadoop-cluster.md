@@ -6,7 +6,7 @@
 1. Download and extract the Spark distribution. Note it should be Spark binary archive without embedded hadoop
 ```bash
 cd ~
-wget http://apache.ip-connect.vn.ua/spark/spark-2.1.2/spark-2.1.2-bin-without-hadoop.tgz
+wget https://archive.apache.org/dist/spark/spark-2.1.2/spark-2.1.2-bin-without-hadoop.tgz
 tar xvzf spark-2.1.2-bin-without-hadoop.tgz
 mv spark-2.1.2-bin-without-hadoop spark
 ```
