@@ -48,7 +48,7 @@ echo 'vm.swappiness = 10' >> /etc/sysctl.conf
 7. Download **latest** release
 ```bash
 cd /opt
-wget http://archive-primary.cloudera.com/cm5/installer/latest/cloudera-manager-installer.bin
+wget http://archive.cloudera.com/cm5/installer/latest/cloudera-manager-installer.bin
 chmod +x cloudera-manager-installer.bin
 ./cloudera-manager-installer.bin
 ```
