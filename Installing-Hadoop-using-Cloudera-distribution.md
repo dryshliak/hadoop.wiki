@@ -43,7 +43,7 @@ sudo su
 echo 'vm.swappiness = 10' >> /etc/sysctl.conf
 ```
 
-6. Select binary file for installation Cloudera distribution from next [page](http://archive-primary.cloudera.com/cm5/installer/latest/)
+6. Select binary file for installation Cloudera distribution from next [page](http://archive.cloudera.com/cm5/installer/latest/)
 
 7. Download **latest** release
 ```bash
