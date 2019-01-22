@@ -2,8 +2,8 @@
 ## Prerequisites ###
 * Three node (min 1 Gb per node)
 * Disk space (min 30GB per node)
-* Ubuntu 14.04 or 16.04
-* Hadoop-2.6.5
+* Ubuntu 16.04
+* Kafka 2.12-2.1.0
 * Java 8
 * SSH access
 
