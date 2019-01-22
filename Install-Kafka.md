@@ -59,7 +59,17 @@ java –version
 ```
 ![](https://i.imgur.com/pDIc7pN.png)
 ![](https://i.imgur.com/IIjt6Bb.png)
-![](https://i.imgur.com/jKwqYzo.png) 
+![](https://i.imgur.com/jKwqYzo.png)
+
+## Installing Zookeeper ### 
+ZooKeeper is a centralized service for maintaining configuration information, naming, providing distributed synchronization, and providing group services. Kafka uses Zookeeper for maintaining heart beats of its nodes, maintain configuration, and most importantly to elect leaders.
+
+1. Download and unpack Zookeeper package 
+```bash
+wget https://www-eu.apache.org/dist/zookeeper/zookeeper-3.4.12/zookeeper-3.4.12.tar.gz -P /opt
+tar -xf /opt/zookeeper-3.4.12.tar.gz -C /opt
+ln -s /opt/zookeeper-3.4.12 /opt/zookeeper
+```
 
 ## Installing Kafka ###
 1. Download and unpack Kafka package
@@ -76,7 +86,10 @@ mkdir /var/{lib,log}/kafka
 chown -R kafka:kafka /var/{lib,log}/kafka
 ```
 
-3. Create kafka.service file and copy into /etc/systemd/system
+3. Launching Kafka as a service on startup. For this, we will create a unit file in /etc/systemd/system directory
+```bash
+sudo nano /etc/systemd/system/kafka.service
+```
 ```
 [Unit]
 Description=Apache Kafka
