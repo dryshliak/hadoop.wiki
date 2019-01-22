@@ -58,4 +58,65 @@ java –version
 ```
 ![](https://i.imgur.com/pDIc7pN.png)
 ![](https://i.imgur.com/IIjt6Bb.png)
-![](https://i.imgur.com/jKwqYzo.png)
+![](https://i.imgur.com/jKwqYzo.png) 
+
+##Installing Kafka##
+1. Download and unpacke Kafka package
+```bash
+wget https://www-eu.apache.org/dist/kafka/2.1.0/kafka_2.12-2.1.0.tgz -P /opt
+tar -xf /opt/kafka_2.12-2.1.0.tgz -C /opt
+ln -s /opt/kafka_2.12-2.1.0 /opt/kafka
+```
+
+2. Create kafka user and directories
+```bash
+useradd kafka
+mkdir /var/{lib,log}/kafka
+chown -R kafka:kafka /var/{lib,log}/kafka
+```
+
+3. Create kafka.service file and copy into /etc/systemd/system
+```
+[Unit]
+Description=Apache Kafka
+Requires=network.target
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/sysconfig/kafka
+ExecStart=/opt/kafka/bin/kafka-server-start.sh /opt/kafka/config/server.properties
+ExecStop=/opt/kafka/bin/kafka-server-stop.sh
+Restart=on-failure
+User=kafka
+Group=kafka
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
+``
+
+4. Create server.properties file and copy into /opt/kafka/config
+```bash
+mv /opt/kafka/config/server.properties /opt/kafka/config/server.properties.orig
+```
+broker.id=0
+num.network.threads=3
+num.io.threads=8
+socket.send.buffer.bytes=102400
+socket.receive.buffer.bytes=102400
+socket.request.max.bytes=104857600
+log.dirs=/var/lib/kafka
+num.partitions=1
+num.recovery.threads.per.data.dir=1
+offsets.topic.replication.factor=1
+transaction.state.log.replication.factor=1
+transaction.state.log.min.isr=1
+log.retention.hours=168
+log.segment.bytes=1073741824
+log.retention.check.interval.ms=300000
+zookeeper.connect=192.168.56.11:2181,192.168.56.12:2181,192.168.56.13:2181/kafka
+listeners=PLAINTEXT://:9092
+zookeeper.connection.timeout.ms=6000
+group.initial.rebalance.delay.ms=0
+```
