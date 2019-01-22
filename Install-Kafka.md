@@ -34,3 +34,24 @@ sudo service ufw stop && sudo ufw disable
 ```bash
 sudo apt-get update && sudo apt-get dist-upgrade -y
 ```
+
+8. Install Oracle Java
+```bash
+cd /opt
+wget --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u131-b11/d54c1d3a095b4ff2b6607d096fa80163/jdk-8u131-linux-x64.tar.gz
+mkdir /usr/lib/jvm
+tar -xf /opt/jdk-8u131-linux-x64.tar.gz -C /usr/lib/jvm
+update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk1.8.0_131/bin/java 100
+update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk1.8.0_131/bin/javac 100
+```
+Copy Java path (in our case **JAVA_HOME="//usr/lib/jvm/jdk1.8.0_131"**) into:
+```bash
+sudo vi /etc/environment
+```
+
+9. Check Java configuration
+```bash
+update-alternatives --display java
+update-alternatives --display javac
+java –version
+```
