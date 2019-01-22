@@ -41,6 +41,8 @@ cd /opt
 wget --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u131-b11/d54c1d3a095b4ff2b6607d096fa80163/jdk-8u131-linux-x64.tar.gz
 mkdir /usr/lib/jvm
 tar -xf /opt/jdk-8u131-linux-x64.tar.gz -C /usr/lib/jvm
+ln -s default-java
+ln -s /usr/lib/jvm/jdk1.8.0_131 /usr/lib/jvm/default-java
 update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk1.8.0_131/bin/java 100
 update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk1.8.0_131/bin/javac 100
 export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_131/
@@ -124,4 +126,19 @@ zookeeper.connect=<ip address>:2181,<ip address>:2181,<ip address>:2181/kafka
 listeners=PLAINTEXT://<ip address>:9092
 zookeeper.connection.timeout.ms=6000
 group.initial.rebalance.delay.ms=0
+```
+
+5. Create kafka file and copy to /etc/sysconfig/
+```bash
+JAVA_HOME="/usr/lib/jvm/default-java"
+LOG_DIR="/var/log/kafka"
+KAFKA_HEAP_OPTS="-Xms512m -Xmx512m"
+```
+
+6. Finished setupping Kafka service 
+```bash
+systemctl daemon-reload
+systemctl enable kafka
+systemctl start kafka
+systemctl status kafka
 ```
