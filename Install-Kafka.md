@@ -101,7 +101,7 @@ WantedBy=multi-user.target
 #create a copy of existing propertie file
 mv /opt/kafka/config/server.properties /opt/kafka/config/server.properties.orig
 ```
-```
+```bash
 #broker.if must be a unic number
 broker.id=1
 num.network.threads=3
