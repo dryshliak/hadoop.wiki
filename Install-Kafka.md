@@ -27,4 +27,10 @@ You can face with recognition second adapter, to resolve this please read this [
 
 6. Disable firewall
 ```bash
-sudo servi
+sudo service ufw stop && sudo ufw disable
+```
+
+7. Before starting of installing any applications or software, please  makes sure your list of packages from all repositories and PPA’s is up to date or if not update them by using this command:
+```bash
+sudo apt-get update && sudo apt-get dist-upgrade -y
+```
