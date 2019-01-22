@@ -56,3 +56,4 @@ update-alternatives --display java
 update-alternatives --display javac
 java –version
 ```
+![](https://i.imgur.com/AmtsYYm.png)
