@@ -94,7 +94,7 @@ SuccessExitStatus=143
 
 [Install]
 WantedBy=multi-user.target
-``
+```
 
 4. Create server.properties file and copy into /opt/kafka/config
 ```bash
