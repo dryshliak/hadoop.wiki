@@ -60,7 +60,7 @@ java –version
 ![](https://i.imgur.com/IIjt6Bb.png)
 ![](https://i.imgur.com/jKwqYzo.png) 
 
-##Installing Kafka##
+## Installing Kafka ###
 1. Download and unpacke Kafka package
 ```bash
 wget https://www-eu.apache.org/dist/kafka/2.1.0/kafka_2.12-2.1.0.tgz -P /opt
