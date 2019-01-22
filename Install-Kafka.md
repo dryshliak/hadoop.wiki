@@ -100,9 +100,10 @@ WantedBy=multi-user.target
 ```bash
 mv /opt/kafka/config/server.properties /opt/kafka/config/server.properties.orig
 ```
-broker.id=0 
-num.network.threads=3 
-num.io.threads=8 
+```
+broker.id=0
+num.network.threads=3
+num.io.threads=8
 socket.send.buffer.bytes=102400
 socket.receive.buffer.bytes=102400
 socket.request.max.bytes=104857600
