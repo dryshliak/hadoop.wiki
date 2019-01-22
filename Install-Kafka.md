@@ -44,7 +44,7 @@ tar -xf /opt/jdk-8u131-linux-x64.tar.gz -C /usr/lib/jvm
 update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk1.8.0_131/bin/java 100
 update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk1.8.0_131/bin/javac 100
 ```
-Copy Java path (in our case **JAVA_HOME="//usr/lib/jvm/jdk1.8.0_131"**) into:
+Copy Java path (in our case **JAVA_HOME="/usr/lib/jvm/jdk1.8.0_131"**) into:
 ```bash
 sudo vi /etc/environment
 ```
