@@ -96,12 +96,14 @@ SuccessExitStatus=143
 WantedBy=multi-user.target
 ```
 
-4. Create server.properties file and copy into /opt/kafka/config
+4. Create server.properties file and copy into /opt/kafka/config 
 ```bash
+#create a copy of existing propertie file
 mv /opt/kafka/config/server.properties /opt/kafka/config/server.properties.orig
 ```
 ```
-broker.id=0
+#broker.if must be a unic number
+broker.id=1
 num.network.threads=3
 num.io.threads=8
 socket.send.buffer.bytes=102400
@@ -116,8 +118,10 @@ transaction.state.log.min.isr=1
 log.retention.hours=168
 log.segment.bytes=1073741824
 log.retention.check.interval.ms=300000
-zookeeper.connect=192.168.56.11:2181,192.168.56.12:2181,192.168.56.13:2181/kafka
-listeners=PLAINTEXT://:9092
+#zookeeper.connect need to provide ip address of all three zookeeper server
+zookeeper.connect=<ip address>:2181,<ip address>:2181,<ip address>:2181/kafka
+#listeners ip address of server where installed kafka
+listeners=PLAINTEXT://<ip address>:9092
 zookeeper.connection.timeout.ms=6000
 group.initial.rebalance.delay.ms=0
 ```
