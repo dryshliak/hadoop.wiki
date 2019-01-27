@@ -212,12 +212,16 @@ zookeeper.connection.timeout.ms=6000
 group.initial.rebalance.delay.ms=0
 ```
 
-5. Create kafka file and copy to /etc/sysconfig/
+5. Add following environment to the environment file.
 ```bash
-JAVA_HOME="/usr/lib/jvm/default-java"
+sudo vi /etc/environment
+```
+```
 LOG_DIR="/var/log/kafka"
 KAFKA_HEAP_OPTS="-Xms512m -Xmx512m"
 ```
+
+
 
 6. Finished setupping Kafka service 
 ```bash
