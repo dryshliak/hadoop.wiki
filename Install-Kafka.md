@@ -92,6 +92,7 @@ sudo ip a | grep '192.168.56.' | grep -Po 'inet \K[\d.]+' | grep -o '.$' > /var/
 cd /opt/zookeeper/conf
 cp zoo_sample.cfg zoo.cfg
 ```
+and change zoo.cfg file as follows
 ```
 tickTime=2000
 initLimit=10
@@ -105,7 +106,15 @@ server.2=<node2 ip>:2888:3888
 server.3=<node3 ip>:2888:3888
 ```
 
-
+5. Setup logging in log4.properties file as follows.
+```bash
+vi /opt/zookeeper/conf/log4j.properties
+```
+```
+zookeeper.log.dir=/var/log/zookeeper
+zookeeper.tracelog.dir=/var/log/zookeeper
+log4j.rootLogger=INFO, CONSOLE, ROLLINGFILE
+```
 
 ## Installing Kafka ###
 1. Download and unpack Kafka package
