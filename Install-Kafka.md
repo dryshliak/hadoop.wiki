@@ -129,7 +129,7 @@ After=network.target
 
 [Service]
 Type=forking
-EnvironmentFile=/etc/sysconfig/zookeeper
+EnvironmentFile=/opt/zookeeper/conf/zookeeper
 ExecStart=/opt/zookeeper/bin/zkServer.sh start
 ExecStop=/opt/zookeeper/bin/zkServer.sh stop
 Restart=on-failure
@@ -139,6 +139,14 @@ SuccessExitStatus=9 SIGKILL
 
 [Install]
 WantedBy=multi-user.target
+```
+Copy zookeeper environmet fine into /etc/sysconfig/
+```bash
+sudo touch /opt/zookeeper/conf/zookeeper
+```
+```
+ZOO_LOG_DIR="/var/lib/zookeeper"
+SERVER_JVMFLAGS="-Xms256m -Xmx256m -XX:+UseG1GC -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCApplicationConcurrentTime -Xloggc:/var/lib/zookeeper/zookeeper_gc.log -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=7 -XX:GCLogFileSize=10M"
 ```
 
 ## Installing Kafka ###
