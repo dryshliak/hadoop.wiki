@@ -141,7 +141,7 @@ In Zookeeper ensemble out of three servers, one will be in leader mode and other
 ```
 ![](https://i.imgur.com/kBWFdJ9.png)
 ![](https://i.imgur.com/0H7nFiH.png)
-![](https://i.imgur.com/7GBfYOc.png)
+![](https://i.imgur.com/AfcrC2x.png)
 
 ## Installing Kafka ###
 1. Download and unpack Kafka package
