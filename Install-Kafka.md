@@ -101,9 +101,9 @@ dataDir=/var/lib/zookeeper
 clientPort=2181
 autopurge.snapRetainCount=3
 autopurge.purgeInterval=1
-server.1=<node1 ip or dns name>:2888:3888
-server.2=<node2 ip or dns name>:2888:3888
-server.3=<node3 ip or dns name>:2888:3888
+server.<id>=<node1 ip or dns name>:2888:3888
+server.<id>=<node2 ip or dns name>:2888:3888
+server.<id>=<node3 ip or dns name>:2888:3888
 ```
 
 5. Setup logging in log4.properties.
@@ -116,43 +116,23 @@ zookeeper.tracelog.dir=/var/log/zookeeper
 log4j.rootLogger=INFO, CONSOLE, ROLLINGFILE
 ```
 
-6. Setup zookeeper as service  
-Create a .service file in /etc/systemd/system/zookeeper.service and add the following lines
+6. Add following environment variables to the environment file.
 ```bash
-sudo touch /etc/systemd/system/zookeeper.service
-```
-```
-[Unit]
-Description=Apache Zookeeper
-Requires=network.target
-After=network.target
-
-[Service]
-Type=forking
-EnvironmentFile=/opt/zookeeper/conf/zookeeper
-ExecStart=/opt/zookeeper/bin/zkServer.sh start
-ExecStop=/opt/zookeeper/bin/zkServer.sh stop
-Restart=on-failure
-User=zookeeper
-Group=zookeeper
-SuccessExitStatus=9 SIGKILL
-
-[Install]
-WantedBy=multi-user.target
-```
-Copy zookeeper environmet fine into /etc/sysconfig/
-```bash
-sudo touch /opt/zookeeper/conf/zookeeper
+sudo vi /etc/environment
 ```
 ```
 ZOO_LOG_DIR="/var/lib/zookeeper"
 SERVER_JVMFLAGS="-Xms256m -Xmx256m -XX:+UseG1GC -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCApplicationConcurrentTime -Xloggc:/var/lib/zookeeper/zookeeper_gc.log -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=7 -XX:GCLogFileSize=10M"
 ```
+
+6. Start zookeeper in all three nodes one by one, using the following command:
 ```bash
-systemctl daemon-reload
-systemctl enable zookeeper
-chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper
-```
+chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper #just to be sure
+/opt/zookeeper/bin/zkServer.sh start
+```  
+![](https://i.imgur.com/OC8jxAU.png)
+![](https://i.imgur.com/BmAtz34.png)
+![](https://i.imgur.com/ei1jjo7.png)
 
 ## Installing Kafka ###
 1. Download and unpack Kafka package
