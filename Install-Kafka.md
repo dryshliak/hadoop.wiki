@@ -92,7 +92,7 @@ sudo ip a | grep '192.168.56.' | grep -Po 'inet \K[\d.]+' | grep -o '.$' > /var/
 cd /opt/zookeeper/conf
 cp zoo_sample.cfg zoo.cfg
 ```
-and change zoo.cfg file
+and change zoo.cfg like below
 ```
 tickTime=2000
 initLimit=10
@@ -114,6 +114,31 @@ vi /opt/zookeeper/conf/log4j.properties
 zookeeper.log.dir=/var/log/zookeeper
 zookeeper.tracelog.dir=/var/log/zookeeper
 log4j.rootLogger=INFO, CONSOLE, ROLLINGFILE
+```
+
+6. Setup zookeeper as service  
+Create a .service file in /etc/systemd/system/zookeeper.service and add the following lines
+```bash
+sudo nano /etc/systemd/system/zookeeper.service
+```
+```
+[Unit]
+Description=Apache Zookeeper
+Requires=network.target
+After=network.target
+
+[Service]
+Type=forking
+EnvironmentFile=/etc/sysconfig/zookeeper
+ExecStart=/opt/zookeeper/bin/zkServer.sh start
+ExecStop=/opt/zookeeper/bin/zkServer.sh stop
+Restart=on-failure
+User=zookeeper
+Group=zookeeper
+SuccessExitStatus=9 SIGKILL
+
+[Install]
+WantedBy=multi-user.target
 ```
 
 ## Installing Kafka ###
