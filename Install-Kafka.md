@@ -69,6 +69,28 @@ ZooKeeper is a centralized service for maintaining configuration information, na
 wget https://www-eu.apache.org/dist/zookeeper/zookeeper-3.4.12/zookeeper-3.4.12.tar.gz -P /opt
 tar -xf /opt/zookeeper-3.4.12.tar.gz -C /opt
 ln -s /opt/zookeeper-3.4.12 /opt/zookeeper
+```  
+
+2. Create the new Zookeeper user and group using the command
+```bash
+adduser --disabled-password zookeeper --disabled-password
+```
+
+3. Create zookeeper directory under /var/lib for storing the state associated with the ZooKeeper server and another zookeeper directory under /var/log for Zookeeper logs. Both of the directory ownership need to be changed as zookeeper
+```bash
+mkdir /var/{lib,log}/zookeeper
+chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper
+```
+
+4. Create the server id for the ensemble. Each Zookeeper server should have a unique number in the myid file within the ensemble and should have a value between 1 and 255.
+```bash
+sudo ip a | grep '192.168.56.' | grep -Po 'inet \K[\d.]+' | grep -o '.$' > /var/lib/zookeeper/myid
+```
+
+5. Go to the conf folder under the Zookeeper home directory (location of the Zookeeper directory after Archive has been unzipped/extracted). By default, a sample conf file with name zoo_sample.cfg will be present in conf directory. You need to make a copy of it with name zoo.cfg as shown below, and edit new zoo.cfg as described across all three Ubuntu machines.
+```bash
+cd /opt/zookeeper/conf
+cp zoo_sample.cfg zoo.cfg
 ```
 
 ## Installing Kafka ###
