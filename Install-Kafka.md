@@ -92,6 +92,20 @@ sudo ip a | grep '192.168.56.' | grep -Po 'inet \K[\d.]+' | grep -o '.$' > /var/
 cd /opt/zookeeper/conf
 cp zoo_sample.cfg zoo.cfg
 ```
+```
+tickTime=2000
+initLimit=10
+syncLimit=5
+dataDir=/var/lib/zookeeper
+clientPort=2181
+autopurge.snapRetainCount=3
+autopurge.purgeInterval=1
+server.1=<node1 ip>:2888:3888
+server.2=<node2 ip>:2888:3888
+server.3=<node3 ip>:2888:3888
+```
+
+
 
 ## Installing Kafka ###
 1. Download and unpack Kafka package
