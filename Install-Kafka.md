@@ -119,7 +119,7 @@ log4j.rootLogger=INFO, CONSOLE, ROLLINGFILE
 6. Setup zookeeper as service  
 Create a .service file in /etc/systemd/system/zookeeper.service and add the following lines
 ```bash
-sudo nano /etc/systemd/system/zookeeper.service
+sudo touch /etc/systemd/system/zookeeper.service
 ```
 ```
 [Unit]
