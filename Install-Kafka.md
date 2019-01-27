@@ -92,7 +92,7 @@ sudo ip a | grep '192.168.56.' | grep -Po 'inet \K[\d.]+' | grep -o '.$' > /var/
 cd /opt/zookeeper/conf
 cp zoo_sample.cfg zoo.cfg
 ```
-and change zoo.cfg file as follows
+and change zoo.cfg file
 ```
 tickTime=2000
 initLimit=10
@@ -101,12 +101,12 @@ dataDir=/var/lib/zookeeper
 clientPort=2181
 autopurge.snapRetainCount=3
 autopurge.purgeInterval=1
-server.1=<node1 ip>:2888:3888
-server.2=<node2 ip>:2888:3888
-server.3=<node3 ip>:2888:3888
+server.1=<node1 ip or dns name>:2888:3888
+server.2=<node2 ip or dns name>:2888:3888
+server.3=<node3 ip or dns name>:2888:3888
 ```
 
-5. Setup logging in log4.properties file as follows.
+5. Setup logging in log4.properties.
 ```bash
 vi /opt/zookeeper/conf/log4j.properties
 ```
