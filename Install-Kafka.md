@@ -134,6 +134,15 @@ chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper #just to be sure
 ![](https://i.imgur.com/BmAtz34.png)
 ![](https://i.imgur.com/ei1jjo7.png)
 
+7. Verify the Zookeeper Cluster and Ensemble  
+In Zookeeper ensemble out of three servers, one will be in leader mode and other two will be in follower mode. You can check the status by running the following commands.
+```bash
+/opt/zookeeper/bin/zkServer.sh status
+```
+![](https://i.imgur.com/kBWFdJ9.png)
+![](https://i.imgur.com/0H7nFiH.png)
+![](https://i.imgur.com/7GBfYOc.png)
+
 ## Installing Kafka ###
 1. Download and unpack Kafka package
 ```bash
