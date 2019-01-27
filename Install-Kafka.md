@@ -148,6 +148,10 @@ sudo touch /opt/zookeeper/conf/zookeeper
 ZOO_LOG_DIR="/var/lib/zookeeper"
 SERVER_JVMFLAGS="-Xms256m -Xmx256m -XX:+UseG1GC -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCApplicationConcurrentTime -Xloggc:/var/lib/zookeeper/zookeeper_gc.log -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=7 -XX:GCLogFileSize=10M"
 ```
+```bash
+systemctl daemon-reload
+systemctl enable zookeeper
+```
 
 ## Installing Kafka ###
 1. Download and unpack Kafka package
