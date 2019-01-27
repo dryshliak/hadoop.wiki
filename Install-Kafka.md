@@ -151,6 +151,7 @@ SERVER_JVMFLAGS="-Xms256m -Xmx256m -XX:+UseG1GC -XX:+PrintGCDetails -XX:+PrintGC
 ```bash
 systemctl daemon-reload
 systemctl enable zookeeper
+chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper
 ```
 
 ## Installing Kafka ###
