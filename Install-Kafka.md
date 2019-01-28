@@ -160,7 +160,7 @@ chown -R kafka:kafka /var/{lib,log}/kafka
 
 3. Launching Kafka as a service on startup. For this, we will create a unit file in /etc/systemd/system directory
 ```bash
-sudo nano /etc/systemd/system/kafka.service
+sudo touch /etc/systemd/system/kafka.service
 ```
 ```
 [Unit]
@@ -170,7 +170,7 @@ After=network.target
 
 [Service]
 Type=simple
-EnvironmentFile=/etc/sysconfig/kafka
+EnvironmentFile=/opt/kafka/config/kafka
 ExecStart=/opt/kafka/bin/kafka-server-start.sh /opt/kafka/config/server.properties
 ExecStop=/opt/kafka/bin/kafka-server-stop.sh
 Restart=on-failure
@@ -182,7 +182,15 @@ SuccessExitStatus=143
 WantedBy=multi-user.target
 ```
 
-4. Create server.properties file and copy into /opt/kafka/config 
+4. Setup memory setting in environment file
+```bash
+sudo touch /opt/kafka/config/kafka
+```
+```
+KAFKA_HEAP_OPTS="-Xms512m -Xmx512m"
+```
+
+5. Create server.properties file
 ```bash
 #create a copy of existing propertie file
 mv /opt/kafka/config/server.properties /opt/kafka/config/server.properties.orig
@@ -212,21 +220,36 @@ zookeeper.connection.timeout.ms=6000
 group.initial.rebalance.delay.ms=0
 ```
 
-5. Add following environment to the environment file.
+6. Add following environment to the environment file.
 ```bash
 sudo vi /etc/environment
 ```
 ```
 LOG_DIR="/var/log/kafka"
-KAFKA_HEAP_OPTS="-Xms512m -Xmx512m"
 ```
 
 
-
-6. Finished setupping Kafka service 
+7. Finished setupping Kafka service 
 ```bash
 systemctl daemon-reload
 systemctl enable kafka
+```
+
+8. Ensure Permission of Directories
+```bash
+chown -R kafka:kafka /var/{lib,log}/kafka
+```
+
+9. Starting Kafka cluster
+```bash
 systemctl start kafka
 systemctl status kafka
 ```
+
+10. Testin
+## Create/Describe topics
+```bash
+/opt/kafka/bin/kafka-topics.sh --create --zookeeper 192.168.56.3:2181,192.168.56.4:2181,192.168.56.5:2181/kafka --replication-factor 3 --partitions 3 --topic test
+/opt/kafka/bin/kafka-topics.sh --describe --zookeeper 192.168.56.3:2181,192.168.56.4:2181,192.168.56.5:2181/kafka --topic test
+```
+
