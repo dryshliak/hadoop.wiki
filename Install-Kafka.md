@@ -218,6 +218,7 @@ zookeeper.connect=<ip address>:2181,<ip address>:2181,<ip address>:2181/kafka
 listeners=PLAINTEXT://<ip address>:9092
 zookeeper.connection.timeout.ms=6000
 group.initial.rebalance.delay.ms=0
+delete.topic.enable = true
 ```
 
 6. Add following environment to the environment file.
@@ -246,10 +247,20 @@ systemctl start kafka
 systemctl status kafka
 ```
 
-10. Testin
-## Create/Describe topics
+10. Testin installation  
+
 ```bash
+#Create topics
 /opt/kafka/bin/kafka-topics.sh --create --zookeeper 192.168.56.3:2181,192.168.56.4:2181,192.168.56.5:2181/kafka --replication-factor 3 --partitions 3 --topic test
+#Describe topics
 /opt/kafka/bin/kafka-topics.sh --describe --zookeeper 192.168.56.3:2181,192.168.56.4:2181,192.168.56.5:2181/kafka --topic test
 ```
+```bash
+#Let’s start publishing messages on test topic on one Kafka instance
+/opt/kafka/bin/kafka-console-producer.sh --broker-list 192.168.56.3:9092,192.168.56.4:9092,192.168.56.5:9092 --topic test
+
+#We will now create a subscriber on test topic and listen from the beginning of the topic.
+/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server 192.168.56.3:9092,192.168.56.4:9092,192.168.56.5:9092 --topic test --from-beginning
+```
+
 
