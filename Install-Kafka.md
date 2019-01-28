@@ -260,5 +260,5 @@ systemctl status kafka
 #We will now create a subscriber on test topic and listen from the beginning of the topic on another Kafka instance
 /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server 192.168.56.3:9092,192.168.56.4:9092,192.168.56.5:9092 --topic test --from-beginning
 ```
-![](https://i.imgur.com/FRGYOvN.png | width=100)
-![](https://i.imgur.com/wutvxXb.png | width=100)
+![](https://i.imgur.com/FRGYOvN.png)
+![](https://i.imgur.com/wutvxXb.png)
