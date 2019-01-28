@@ -241,14 +241,13 @@ systemctl enable kafka
 chown -R kafka:kafka /var/{lib,log}/kafka
 ```
 
-9. Starting Kafka cluster
+9. Starting Kafka services on each instance
 ```bash
 systemctl start kafka
 systemctl status kafka
 ```
 
-10. Testin installation  
-
+10. Testing installation  
 ```bash
 #Create topics
 /opt/kafka/bin/kafka-topics.sh --create --zookeeper 192.168.56.3:2181,192.168.56.4:2181,192.168.56.5:2181/kafka --replication-factor 3 --partitions 3 --topic test
@@ -259,7 +258,6 @@ systemctl status kafka
 ```bash
 #Let’s start publishing messages on test topic on one Kafka instance
 /opt/kafka/bin/kafka-console-producer.sh --broker-list 192.168.56.3:9092,192.168.56.4:9092,192.168.56.5:9092 --topic test
-
 #We will now create a subscriber on test topic and listen from the beginning of the topic on another Kafka instance
 /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server 192.168.56.3:9092,192.168.56.4:9092,192.168.56.5:9092 --topic test --from-beginning
 ```
