@@ -264,3 +264,5 @@ systemctl status kafka
 ```
 ![](https://i.imgur.com/FRGYOvN.png)
 ![](https://i.imgur.com/wutvxXb.png)
+
+<img src=https://i.imgur.com/FRGYOvN.png width=600 height=100 />
