@@ -262,3 +262,5 @@ systemctl status kafka
 ```
 ![](https://i.imgur.com/FRGYOvN.png)
 ![](https://i.imgur.com/wutvxXb.png)
+
+[[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]]
