@@ -255,12 +255,13 @@ systemctl status kafka
 #Describe topics
 /opt/kafka/bin/kafka-topics.sh --describe --zookeeper 192.168.56.3:2181,192.168.56.4:2181,192.168.56.5:2181/kafka --topic test
 ```
+![](https://i.imgur.com/87GWmgj.png)
 ```bash
 #Let’s start publishing messages on test topic on one Kafka instance
 /opt/kafka/bin/kafka-console-producer.sh --broker-list 192.168.56.3:9092,192.168.56.4:9092,192.168.56.5:9092 --topic test
 
-#We will now create a subscriber on test topic and listen from the beginning of the topic.
+#We will now create a subscriber on test topic and listen from the beginning of the topic on another Kafka instance
 /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server 192.168.56.3:9092,192.168.56.4:9092,192.168.56.5:9092 --topic test --from-beginning
 ```
-
-
+![](https://i.imgur.com/FRGYOvN.png)
+![](https://i.imgur.com/wutvxXb.png)
