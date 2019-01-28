@@ -10,8 +10,7 @@
 1. Install VirtualBox
 https://www.virtualbox.org/wiki/Downloads
 
-2. Prepare three instances (for example Ubuntu 14.04 LTS) appropriate version you can find by below URL  
-http://releases.ubuntu.com/14.04/ubuntu-14.04.5-server-amd64.iso  
+2. Prepare three instances appropriate version you can find by below URL  
 http://releases.ubuntu.com/16.04/ubuntu-16.04.5-server-amd64.iso
 
 3. During instance preparing add second adapter “Host-only Adapter” in the Network setting.
