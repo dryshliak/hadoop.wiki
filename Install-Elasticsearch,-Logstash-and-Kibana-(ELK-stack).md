@@ -1,3 +1,4 @@
+![](https://d1jnx9ba8s6j9r.cloudfront.net/blog/wp-content/uploads/2017/11/ELK.png)
 ## What is ELK stack? ###
 It is a powerful collection of three open source tools: Elasticsearch, Logstash, and Kibana.
 
@@ -42,7 +43,7 @@ sudo service ufw stop && sudo ufw disable
 sudo apt-get update && sudo apt-get dist-upgrade -y
 ```
 
-8. Install OpenJDK Java
+8. Install OpenJDK Java. (You may want to install Oracle Java, since there is no strict requirenment in the official documentation).
 ```bash
 sudo apt-get install openjdk-8-jdk -y
 ```
