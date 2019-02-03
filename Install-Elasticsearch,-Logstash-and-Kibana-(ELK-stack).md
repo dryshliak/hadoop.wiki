@@ -43,7 +43,7 @@ sudo service ufw stop && sudo ufw disable
 sudo apt-get update && sudo apt-get dist-upgrade -y
 ```
 
-8. Install OpenJDK Java. (You may want to install Oracle Java, since there is no strict requirenment in the official documentation).
+8. Install OpenJDK Java. _(You may want to install Oracle Java, however there is no strict requirement in the official documentation)_.
 ```bash
 sudo apt-get install openjdk-8-jdk -y
 ```
