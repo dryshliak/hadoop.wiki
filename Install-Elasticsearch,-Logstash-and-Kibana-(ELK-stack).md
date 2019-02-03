@@ -67,9 +67,13 @@ sudo systemctl start elasticsearch
 ```
 
 4. Configuring Elasticsearch service.
-Now you have one-node cluster, and you can check the status od it by running next command:
+
+Now you have cluster, which consists of 1 nodу (master and data, by default). Elasticsarch service is listening on port 9200 (http) - for client queries and 9300(tcp) - for interal nodes comunication. You can check the status of it by running next command:
 ```bash
 curl -X GET "localhost:9200/_cluster/health?pretty" 
 ```
 You should see similar output:
- ![](https://imgur.com/a/yKRCP9g)
+
+![](https://i.imgur.com/kwUTnwl.jpg)
+
+To be able to dive deep into elasticsearch, let's spin up 3-nodes cluster and configure it. For achieving this let's repeat all above command on another 2 virtual machines (or create 2 more copy of crrent one).
