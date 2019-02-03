@@ -1,25 +1,48 @@
-
+## What is ELK stack? ###
+It is a powerful collection of three open source tools: Elasticsearch, Logstash, and Kibana.
+**Elasticsearch** is a NoSQL database which is based on Lucene search engine and is built with RESTful APIs. It is a highly flexible and distributed search and analytics engine. Also, it provides simple deployment, maximum reliability, and easy management through horizontal scalability. It provides advanced queries to perform detailed analysis and stores all the data centrally for quick search of the documents. 
+**Logstash** is the data collection pipeline tool. It the first component of ELK Stack which collects data inputs and feeds it to the Elasticsearch. It collects various types of data from different sources, all at once and makes it available immediately for further use.
+**Kibana** is a data visualization tool. It is used for visualizing the Elasticsearch documents and helps the developers to have an immediate insight into it. Kibana dashboard provides various interactive diagrams, geospatial data, timelines, and graphs to visualize the complex queries done using Elasticsearch. Using Kibana you can create and save custom graphs according to your specific needs.
+## Prerequisites ###
 * Three node (min 1 Gb per node)
 * Disk space (min 30GB per node)
 * Ubuntu 16.04
 * Elasticsearch 6.6.0 (latest)
 * Java 8
 * SSH access
-* Install VirtualBox https://www.virtualbox.org/wiki/Downloads
 
-Prepare three instances appropriate version you can find by below URL
+1. Install VirtualBox
+https://www.virtualbox.org/wiki/Downloads
+
+2. Prepare three instances appropriate version you can find by below URL  
 http://releases.ubuntu.com/16.04/ubuntu-16.04.5-server-amd64.iso
 
-During instance preparing add second adapter “Host-only Adapter” in the Network setting. You can face with recognition second adapter, to resolve this please read this article
+3. During instance preparing add second adapter “Host-only Adapter” in the Network setting.
+You can face with recognition second adapter, to resolve this please read this [article](https://askubuntu.com/questions/778392/install-second-network-interface-on-virtualized-ubuntu-server)
 
+![](https://i.imgur.com/yi80UB9.jpg)
 
+4. Choose "OpenSSH server” to have ssh access to instance
 
-Choose "OpenSSH server” to have ssh access to instance
+![](https://i.imgur.com/Hw0IrTF.jpg)
 
+5. On all instances you need to setup hosts files with FQDN names to resolve local DNS names on each node (as explained [here](https://github.com/DigitalOcean-User-Projects/Articles-and-Tutorials/blob/master/set_hostname_fqdn_on_ubuntu_centos.md#setting-the-fully-qualified-domain-name-fqdn)) and also remove this line **127.0.1.1<---->"node name"**
 
-On all instances you need to setup hosts files with FQDN names to resolve local DNS names on each node (as explained here) and also remove this line 127.0.1.1<---->"node name"
+6. Disable firewall
+```bash
+sudo service ufw stop && sudo ufw disable
+```
 
-
-Before starting of installing any applications or software, please makes sure your list of packages from all repositories and PPA’s is up to date or if not update them by using this command:
+7. Before starting of installing any applications or software, please  makes sure your list of packages from all repositories and PPA’s is up to date or if not update them by using this command:
+```bash
 sudo apt-get update && sudo apt-get dist-upgrade -y
-Install Java
+```
+
+8. Install OpenJDK Java
+```bash
+sudo apt-get install openjdk-8-jdk -y
+```
+
+
+
+
