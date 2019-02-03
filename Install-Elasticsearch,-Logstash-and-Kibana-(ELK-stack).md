@@ -10,7 +10,6 @@ It is a powerful collection of three open source tools: Elasticsearch, Logstash,
 
 ## Prerequisites ###
 * Virtual machine for ELK stack with 4 GB of RAM and 20 GB of disc space
-* Virtual machine for filebeat client and web server (nginx) without special requirements
 * Ubuntu 16.04
 * Java 8
 * SSH access
@@ -119,3 +118,4 @@ sudo systemctl enable logstash
 sudo systemctl start logstash
 ```
 
+2. Configuring Logstash to collect system logs
