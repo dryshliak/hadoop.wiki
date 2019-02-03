@@ -103,7 +103,19 @@ The Kibana home page shou;d looks like below:
 
 ![](https://i.imgur.com/EbfbKoQ.jpg)
 
+3. Connecting Kibana to Elasticsearch.
 
- 
+By default Kibana will try to connect Elasticsearch on localhost:9200, so in out case no need to do any manipulation.
+If you have elasticsearch cluster running on multiple nodes, you have to setup Coordinating node, which is neither master nor data node and point Kibana to this node.
 
+
+## Installing Logstash ###
+1. Let's install the latest version of Logstash (for now it is 6.6.0).
+Since we already added repository for ELK and installed java, we may proceed installing:
+
+```bash
+sudo apt-get install logstash
+sudo systemctl enable logstash
+sudo systemctl start logstash
+```
 
