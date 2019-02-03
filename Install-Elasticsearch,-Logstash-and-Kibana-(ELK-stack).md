@@ -1,11 +1,11 @@
-Prerequisites
-Three node (min 1 Gb per node)
-Disk space (min 30GB per node)
-Ubuntu 16.04
-Elasticsearch 6.6.0 (latest)
-Java 8
-SSH access
-Install VirtualBox https://www.virtualbox.org/wiki/Downloads
+
+* Three node (min 1 Gb per node)
+* Disk space (min 30GB per node)
+* Ubuntu 16.04
+* Elasticsearch 6.6.0 (latest)
+* Java 8
+* SSH access
+* Install VirtualBox https://www.virtualbox.org/wiki/Downloads
 
 Prepare three instances appropriate version you can find by below URL
 http://releases.ubuntu.com/16.04/ubuntu-16.04.5-server-amd64.iso
