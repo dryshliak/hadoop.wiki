@@ -12,7 +12,6 @@ It is a powerful collection of three open source tools: Elasticsearch, Logstash,
 * Three node (min 1 Gb per node)
 * Disk space (min 30GB per node)
 * Ubuntu 16.04
-* Elasticsearch 6.6.0 (latest)
 * Java 8
 * SSH access
 
@@ -49,6 +48,7 @@ sudo apt-get install openjdk-8-jdk -y
 ```
 
 ## Installing Elasticsearch ###
+Let's install the latest version of Elasticsearch (for now it is 6.6.0
 1. Download and install the public signing key and save the repository definition to /etc/apt/sources.list.d/elastic-6.x.list:
 ```bash
 wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
@@ -76,4 +76,7 @@ You should see similar output:
 
 ![](https://i.imgur.com/kwUTnwl.jpg)
 
-To be able to dive deep into elasticsearch, let's spin up 3-nodes cluster and configure it. For achieving this let's repeat all above command on another 2 virtual machines (or create 2 more copy of crrent one).
+_If you want to dive deep into elasticsearch, you need to spin up 3-nodes cluster and configure it._
+
+## Installing Kibana ###
+Let's install the latest version of Kibana (for now it is 6.6.0
