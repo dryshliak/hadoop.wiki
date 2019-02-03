@@ -48,6 +48,22 @@ sudo apt-get update && sudo apt-get dist-upgrade -y
 sudo apt-get install openjdk-8-jdk -y
 ```
 
+## Installing Elasticsearch ###
+1. Download and install the public signing key and save the repository definition to /etc/apt/sources.list.d/elastic-6.x.list:
+```bash
+wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
+echo "deb https://artifacts.elastic.co/packages/6.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-6.x.list
+```
 
+2. Install Elasticsearch.
+```bash
+sudo apt-get update && sudo apt-get install elasticsearch
+```
 
+3. Start Elasticsearch service.
+```bash
+sudo systemctl enable elasticsearch
+sudo systemctl start elasticsearch
+```
 
+4. Configuring Elasticsearch service.
