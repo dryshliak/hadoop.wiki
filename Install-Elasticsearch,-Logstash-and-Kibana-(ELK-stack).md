@@ -1,0 +1,1 @@
+Install Elasticsearch, Logstash and Kibana (ELK stack)
