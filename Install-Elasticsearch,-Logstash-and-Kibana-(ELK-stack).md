@@ -67,3 +67,9 @@ sudo systemctl start elasticsearch
 ```
 
 4. Configuring Elasticsearch service.
+Now you have one-node cluster, and you can check the status od it by running next command:
+```bash
+curl -X GET "localhost:9200/_cluster/health?pretty" 
+```
+You should see similar output:
+ ![](https://imgur.com/a/yKRCP9g)
