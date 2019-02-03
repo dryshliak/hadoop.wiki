@@ -9,8 +9,8 @@ It is a powerful collection of three open source tools: Elasticsearch, Logstash,
 **Kibana** is a data visualization tool. It is used for visualizing the Elasticsearch documents and helps the developers to have an immediate insight into it. Kibana dashboard provides various interactive diagrams, geospatial data, timelines, and graphs to visualize the complex queries done using Elasticsearch. Using Kibana you can create and save custom graphs according to your specific needs.
 
 ## Prerequisites ###
-* Three node (min 1 Gb per node)
-* Disk space (min 30GB per node)
+* Virtual machine for ELK stack with 4 GB of RAM and 20 GB of disc space
+* Virtual machine for filebeat client and web server (nginx) without special requirements
 * Ubuntu 16.04
 * Java 8
 * SSH access
@@ -79,4 +79,31 @@ You should see similar output:
 _If you want to dive deep into elasticsearch, you need to spin up 3-nodes cluster and configure it._
 
 ## Installing Kibana ###
-Let's install the latest version of Kibana (for now it is 6.6.0
+1. Let's install the latest version of Kibana (for now it is 6.6.0).
+Since we already added repository for ELK, we may proceed installing:
+
+```bash
+sudo apt-get install kibana
+sudo systemctl enable kibana
+sudo systemctl start kibana
+```
+
+Now Kibana is running on localhost on port 5601.
+![](https://i.imgur.com/cEAq6XT.jpg)
+
+2. To be able to browse it from you host machine or from elsewhere you have to add next parameter to /etc/kibana/kibana.yml and restart service:
+
+```bash
+sudo bash -c "echo \"server.host: 0.0.0.0\" >> /etc/kibana/kibana.yml"
+sudo systemctl restart kibana
+```
+After that, your Kibana service will become accesible from outside, and you cak check it by entering in brwserthe kibana URL, which consists of ip address of virtual machine and port 5601:  (e.g.http://192.168.56.101:5601)
+
+The Kibana home page shou;d looks like below:
+
+![](https://i.imgur.com/EbfbKoQ.jpg)
+
+
+ 
+
+
