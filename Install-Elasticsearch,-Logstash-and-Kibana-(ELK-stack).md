@@ -119,3 +119,6 @@ sudo systemctl start logstash
 ```
 
 2. Configuring Logstash to collect system logs
+Actually Logstash can be configured to collect logs directly, but acording to the best practices, it is not recommended to install Logstash to the server which produces logs, since Logstash is very hard application, written on Java, which consume a lot of memory and could affect the server performance. In this case, it's better to use Filebeat as a log shipper from destination server to Logstash.
+
+In current installation we will use only Logstash to simplefy our vanil architecture.
