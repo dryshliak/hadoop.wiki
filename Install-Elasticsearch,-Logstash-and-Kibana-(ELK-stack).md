@@ -119,15 +119,12 @@ sudo systemctl start logstash
 ```
 
 2. Configuring Logstash to collect system logs
-Actually Logstash can be configured to collect logs directly, but acording to the best practices, it is not recommended to install Logstash to the server which produces logs, since Logstash is very hard application, written on Java, which consume a lot of memory and could affect the server performance. In this case, it's better to use Filebeat as a log shipper from destination server to Logstash.
-
-In current installation we will use only Logstash to simplefy our vanil architecture.
-
+Actually Logstash can be configured to collect logs directly, but acording to the best practices, it is not recommended to install Logstash to the server which produces logs, since Logstash is very hard application, written on Java, which consume a lot of memory and could affect the server performance. In this case, it's better to use Filebeat as a log shipper from destination server to Logstash. In current installation we will use only Logstash to simplefy our vanil architecture.
 We need to add logstash configuration file for parsing log files on local machine /9let's use auth logs).
 
 ```bash
 sudo chmod 644 /var/log/auth.log 
-sudo bash -c "cat <<EOF> /etc/logstash/conf.d/logstash.conf
+sudo bash -c 'cat <<EOF> /etc/logstash/conf.d/logstash.conf
 input {
     file {
         path => "/var/log/auth.log"
@@ -150,6 +147,8 @@ output {
     }
 }
 EOF
-"
+'
 sudo systemctl restart logstash
 ```
+
+After
