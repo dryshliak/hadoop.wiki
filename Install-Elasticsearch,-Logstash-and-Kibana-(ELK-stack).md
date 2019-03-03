@@ -152,4 +152,4 @@ sudo systemctl restart logstash
 ```
 
 After this you should be able to configure default index pattern using logstash-index in Kibana Web UI and see similar picture:
-![](https://imgur.com/QvwwtmT)
+![](https://i.imgur.com/QvwwtmT.jpg)
