@@ -3,7 +3,7 @@
 * Three node (min 1 Gb per node)
 * Disk space (min 30GB per node)
 * Ubuntu 16.04
-* Kafka 2.12-2.1.0
+* Kafka 2.12-2.1.1
 * Java 8
 * SSH access
 
@@ -145,9 +145,9 @@ In Zookeeper ensemble out of three servers, one will be in leader mode and other
 ## Installing Kafka ###
 1. Download and unpack Kafka package
 ```bash
-wget https://www-eu.apache.org/dist/kafka/2.1.0/kafka_2.12-2.1.0.tgz -P /opt
-tar -xf /opt/kafka_2.12-2.1.0.tgz -C /opt
-ln -s /opt/kafka_2.12-2.1.0 /opt/kafka
+wget https://www-eu.apache.org/dist/kafka/2.1.1/kafka_2.12-2.1.1.tgz -P /opt
+tar -xf /opt/kafka_2.12-2.1.1.tgz -C /opt
+ln -s /opt/kafka_2.12-2.1.1 /opt/kafka
 ```
 
 2. Create kafka user and directories
