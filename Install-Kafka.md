@@ -65,9 +65,9 @@ ZooKeeper is a centralized service for maintaining configuration information, na
 
 1. Download and unpack Zookeeper package 
 ```bash
-wget https://www-eu.apache.org/dist/zookeeper/zookeeper-3.4.12/zookeeper-3.4.12.tar.gz -P /opt
-tar -xf /opt/zookeeper-3.4.12.tar.gz -C /opt
-ln -s /opt/zookeeper-3.4.12 /opt/zookeeper
+wget https://www-eu.apache.org/dist/zookeeper/stable/zookeeper-3.4.14.tar.gz -P /opt
+tar -xf /opt/zookeeper-3.4.14.tar.gz -C /opt
+ln -s /opt/zookeeper-3.4.14 /opt/zookeeper
 ```  
 
 2. Create the new Zookeeper user and group using the command
