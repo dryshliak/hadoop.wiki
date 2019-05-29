@@ -98,7 +98,7 @@ java –version
 ```bash
 readlink -f /usr/bin/java | sed "s:bin/java::"
 ```
-![](https://i.imgur.com/a4csrTh.jpg)  
+![](https://i.imgur.com/E0MfgDD.png)  
 Copy Java path (for example **JAVA_HOME="/usr/lib/jvm/jdk1.8.0_131"**) into:
 ```bash
 sudo sh -c "echo "JAVA_HOME=/usr/lib/jvm/jdk1.8.0_131" >> /etc/environment"
