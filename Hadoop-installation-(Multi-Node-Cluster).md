@@ -94,12 +94,12 @@ export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_131/
 ```bash
 java –version
 ```
-![](https://i.imgur.com/0jCFHHY.jpg)  
+![](https://i.imgur.com/dnsYjTA.png)  
 ```bash
 readlink -f /usr/bin/java | sed "s:bin/java::"
 ```
 ![](https://i.imgur.com/a4csrTh.jpg)  
-Copy Java path (for example **JAVA_HOME="/usr/lib/jvm/java-8-oracle"**) into:
+Copy Java path (for example **JAVA_HOME="/usr/lib/jvm/jdk1.8.0_131"**) into:
 ```bash
 sudo sh -c "echo "JAVA_HOME=/usr/lib/jvm/jdk1.8.0_131" >> /etc/environment"
 ```
