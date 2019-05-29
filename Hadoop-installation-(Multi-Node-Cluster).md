@@ -37,11 +37,57 @@ sudo apt-get update && sudo apt-get dist-upgrade -y
 
 8. Install Oracle Java JDK 1.8
 ```bash
-sudo add-apt-repository ppa:webupd8team/java -y
-sudo apt-get update
-echo debconf shared/accepted-oracle-license-v1-1 select true | sudo debconf-set-selections
-echo debconf shared/accepted-oracle-license-v1-1 seen true | sudo debconf-set-selections
-sudo apt-get install oracle-java8-installer -y
+sudo wget --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u131-b11/d54c1d3a095b4ff2b6607d096fa80163/jdk-8u131-linux-x64.tar.gz -P /opt
+#sudo wget http://ip-172-30-2-56.eu-west-1.compute.internal:82/jdk-8u131-linux-x64.tar.gz -P /opt
+sudo mkdir -p /usr/lib/jvm
+sudo tar -xf /opt/jdk-8u131-linux-x64.tar.gz -C /usr/lib/jvm
+sudo ln -s /usr/lib/jvm/jdk1.8.0_131 /usr/lib/jvm/default-java
+sudo update-alternatives --install /usr/bin/ControlPanel ControlPanel /usr/lib/jvm/default-java/bin/ControlPanel 1
+sudo update-alternatives --install /usr/bin/extcheck extcheck /usr/lib/jvm/default-java/bin/extcheck 1
+sudo update-alternatives --install /usr/bin/idlj idlj /usr/lib/jvm/default-java/bin/idlj 1
+sudo update-alternatives --install /usr/bin/jar jar /usr/lib/jvm/default-java/bin/jar 1
+sudo update-alternatives --install /usr/bin/jarsigner jarsigner /usr/lib/jvm/default-java/bin/jarsigner 1
+sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/default-java/bin/java 1
+sudo update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/default-java/bin/javac 1
+sudo update-alternatives --install /usr/bin/javadoc javadoc /usr/lib/jvm/default-java/bin/javadoc 1
+sudo update-alternatives --install /usr/bin/javafxpackager javafxpackager /usr/lib/jvm/default-java/bin/javafxpackager 1
+sudo update-alternatives --install /usr/bin/javah javah /usr/lib/jvm/default-java/bin/javah 1
+sudo update-alternatives --install /usr/bin/javap javap /usr/lib/jvm/default-java/bin/javap 1
+sudo update-alternatives --install /usr/bin/javaws javaws /usr/lib/jvm/default-java/bin/javaws 1
+sudo update-alternatives --install /usr/bin/jcmd jcmd /usr/lib/jvm/default-java/bin/jcmd 1
+sudo update-alternatives --install /usr/bin/jconsole jconsole /usr/lib/jvm/default-java/bin/jconsole 1
+sudo update-alternatives --install /usr/bin/jcontrol jcontrol /usr/lib/jvm/default-java/bin/jcontrol 1
+sudo update-alternatives --install /usr/bin/jdb jdb /usr/lib/jvm/default-java/bin/jdb 1
+sudo update-alternatives --install /usr/bin/jdeps jdeps /usr/lib/jvm/default-java/bin/jdeps 1
+sudo update-alternatives --install /usr/bin/jhat jhat /usr/lib/jvm/default-java/bin/jhat 1
+sudo update-alternatives --install /usr/bin/jinfo jinfo /usr/lib/jvm/default-java/bin/jinfo 1
+sudo update-alternatives --install /usr/bin/jjs jjs /usr/lib/jvm/default-java/bin/jjs 1
+sudo update-alternatives --install /usr/bin/jmap jmap /usr/lib/jvm/default-java/bin/jmap 1
+sudo update-alternatives --install /usr/bin/jmc jmc /usr/lib/jvm/default-java/bin/jmc 1
+sudo update-alternatives --install /usr/bin/jps jps /usr/lib/jvm/default-java/bin/jps 1
+sudo update-alternatives --install /usr/bin/jrunscript jrunscript /usr/lib/jvm/default-java/bin/jrunscript 1
+sudo update-alternatives --install /usr/bin/jsadebugd jsadebugd /usr/lib/jvm/default-java/bin/jsadebugd 1
+sudo update-alternatives --install /usr/bin/jstack jstack /usr/lib/jvm/default-java/bin/jstack 1
+sudo update-alternatives --install /usr/bin/jstat jstat /usr/lib/jvm/default-java/bin/jstat 1
+sudo update-alternatives --install /usr/bin/jstatd jstatd /usr/lib/jvm/default-java/bin/jstatd 1
+sudo update-alternatives --install /usr/bin/jvisualvm jvisualvm /usr/lib/jvm/default-java/bin/jvisualvm 1
+sudo update-alternatives --install /usr/bin/keytool keytool /usr/lib/jvm/default-java/bin/keytool 1
+sudo update-alternatives --install /usr/bin/native2ascii native2ascii /usr/lib/jvm/default-java/bin/native2ascii 1
+sudo update-alternatives --install /usr/bin/orbd orbd /usr/lib/jvm/default-java/bin/orbd 1
+sudo update-alternatives --install /usr/bin/pack200 pack200 /usr/lib/jvm/default-java/bin/pack200 1
+sudo update-alternatives --install /usr/bin/policytool policytool /usr/lib/jvm/default-java/bin/policytool 1
+sudo update-alternatives --install /usr/bin/rmic rmic /usr/lib/jvm/default-java/bin/rmic 1
+sudo update-alternatives --install /usr/bin/rmid rmid /usr/lib/jvm/default-java/bin/rmid 1
+sudo update-alternatives --install /usr/bin/rmiregistry rmiregistry /usr/lib/jvm/default-java/bin/rmiregistry 1
+sudo update-alternatives --install /usr/bin/schemagen schemagen /usr/lib/jvm/default-java/bin/schemagen 1
+sudo update-alternatives --install /usr/bin/serialver serialver /usr/lib/jvm/default-java/bin/serialver 1
+sudo update-alternatives --install /usr/bin/servertool servertool /usr/lib/jvm/default-java/bin/servertool 1
+sudo update-alternatives --install /usr/bin/tnameserv tnameserv /usr/lib/jvm/default-java/bin/tnameserv 1
+sudo update-alternatives --install /usr/bin/unpack200 unpack200 /usr/lib/jvm/default-java/bin/unpack200 1
+sudo update-alternatives --install /usr/bin/wsgen wsgen /usr/lib/jvm/default-java/bin/wsgen 1
+sudo update-alternatives --install /usr/bin/wsimport wsimport /usr/lib/jvm/default-java/bin/wsimport 1
+sudo update-alternatives --install /usr/bin/xjc xjc /usr/lib/jvm/default-java/bin/xjc 1
+export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_131/
 ```
 
 9. Check Java configuration
@@ -55,7 +101,7 @@ readlink -f /usr/bin/java | sed "s:bin/java::"
 ![](https://i.imgur.com/a4csrTh.jpg)  
 Copy Java path (for example **JAVA_HOME="/usr/lib/jvm/java-8-oracle"**) into:
 ```bash
-sudo vi /etc/environment
+sudo sh -c "echo "JAVA_HOME=/usr/lib/jvm/jdk1.8.0_131" >> /etc/environment"
 ```
 
 10. After that create two more VM's (slaves) from existing (master) using VirtualBox clone
