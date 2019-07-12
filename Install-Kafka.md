@@ -11,7 +11,7 @@
 https://www.virtualbox.org/wiki/Downloads
 
 2. Prepare three instances appropriate version you can find by below URL  
-http://releases.ubuntu.com/16.04/ubuntu-16.04.5-server-amd64.iso
+http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
 
 3. During instance preparing add second adapter “Host-only Adapter” in the Network setting.
 You can face with recognition second adapter, to resolve this please read this [article](https://askubuntu.com/questions/778392/install-second-network-interface-on-virtualized-ubuntu-server)
@@ -65,9 +65,9 @@ ZooKeeper is a centralized service for maintaining configuration information, na
 
 1. Download and unpack Zookeeper package 
 ```bash
-wget https://www-eu.apache.org/dist/zookeeper/stable/zookeeper-3.4.14.tar.gz -P /opt
-tar -xf /opt/zookeeper-3.4.14.tar.gz -C /opt
-ln -s /opt/zookeeper-3.4.14 /opt/zookeeper
+wget  https://www-eu.apache.org/dist/zookeeper/stable/apache-zookeeper-3.5.5-bin.tar.gz -P /opt
+tar -xf /opt/apache-zookeeper-3.5.5-bin.tar.gz -C /opt
+ln -s /opt/apache-zookeeper-3.5.5-bin /opt/zookeeper
 ```  
 
 2. Create the new Zookeeper user and group using the command
