@@ -18,7 +18,7 @@ It is a powerful collection of three open source tools: Elasticsearch, Logstash,
 https://www.virtualbox.org/wiki/Downloads
 
 2. Prepare three instances appropriate version you can find by below URL  
-http://releases.ubuntu.com/16.04/ubuntu-16.04.5-server-amd64.iso
+http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
 
 3. During instance preparing add second adapter “Host-only Adapter” in the Network setting.
 You can face with recognition second adapter, to resolve this please read this [article](https://askubuntu.com/questions/778392/install-second-network-interface-on-virtualized-ubuntu-server)
@@ -109,7 +109,7 @@ If you have elasticsearch cluster running on multiple nodes, you have to setup C
 
 
 ## Installing Logstash ###
-1. Let's install the latest version of Logstash (for now it is 6.6.0).
+1. Let's install the latest version of Logstash (for now it is 6.8.1).
 Since we already added repository for ELK and installed java, we may proceed installing:
 
 ```bash
