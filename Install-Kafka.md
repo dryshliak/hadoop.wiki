@@ -3,14 +3,14 @@
 * Three node (min 1 Gb per node)
 * Disk space (min 30GB per node)
 * Ubuntu 16.04
-* Kafka 2.12-2.1.1
+* Kafka 2.12-2.6.2
 * Java 8
 * SSH access
 
 1. Install VirtualBox
 https://www.virtualbox.org/wiki/Downloads
 
-2. Prepare three instances appropriate version you can find by below URL  
+2. Prepare three instances of appropriate version you can find by below URL  
 http://releases.ubuntu.com/16.04/ubuntu-16.04.6-server-amd64.iso
 
 3. During instance preparing add second adapter “Host-only Adapter” in the Network setting.
