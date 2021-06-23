@@ -145,9 +145,9 @@ In Zookeeper ensemble out of three servers, one will be in leader mode and other
 ## Installing Kafka ###
 1. Download and unpack Kafka package
 ```bash
-wget https://www-eu.apache.org/dist/kafka/2.1.1/kafka_2.12-2.1.1.tgz -P /opt
-tar -xf /opt/kafka_2.12-2.1.1.tgz -C /opt
-ln -s /opt/kafka_2.12-2.1.1 /opt/kafka
+wget https://downloads.apache.org/kafka/2.6.2/kafka_2.12-2.6.2.tgz -P /opt
+tar -xf /opt/kafka_2.12-2.6.2.tgz -C /opt
+ln -s /opt/kafka_2.12-2.6.2 /opt/kafka
 ```
 
 2. Create kafka user and directories
