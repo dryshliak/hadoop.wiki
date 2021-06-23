@@ -213,7 +213,7 @@ log.segment.bytes=1073741824
 log.retention.check.interval.ms=300000
 #zookeeper.connect need to provide ip address of all three zookeeper server
 zookeeper.connect=<ip address>:2181,<ip address>:2181,<ip address>:2181/kafka
-#listeners ip address of server where installed kafka
+#ip address of server where installed kafka
 listeners=PLAINTEXT://<ip address>:9092
 zookeeper.connection.timeout.ms=6000
 group.initial.rebalance.delay.ms=0
